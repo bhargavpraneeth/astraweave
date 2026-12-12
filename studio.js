@@ -1,6 +1,6 @@
 // Producer studio: briefs inbox, invitation editor (3 languages), events, couple cut-out → AR scene, people, publishing.
-import { api, LIVE, resetDemo } from './lib/api.js';
-import { $, $$, esc, tx, toast, fmtDay, inviteUrl, copy, shell } from './lib/ui.js';
+import { api, LIVE, resetDemo } from './api.js';
+import { $, $$, esc, tx, toast, fmtDay, inviteUrl, copy, shell } from './ui.js';
 
 const L3 = [['en', 'English'], ['te', 'Telugu'], ['hi', 'Hindi']];
 const PIPE = ['production', 'review', 'approved', 'live', 'archived'];
@@ -184,7 +184,7 @@ function ar() {
     const btn = $('#build'), msg = $('#b-msg'); btn.disabled = true;
     try {
       msg.textContent = 'Building the scene…';
-      const { buildScene, signLines } = await import('./lib/scene-builder.js');
+      const { buildScene, signLines } = await import('./scene-builder.js');
       let coupleSrc = cut;
       if (!coupleSrc && a.couple) coupleSrc = await api.resolveAsset(a.couple);
       const lang = $('#sign-lang').value;

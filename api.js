@@ -81,7 +81,7 @@ const KEY = 'aw-demo-db-v1', UKEY = 'aw-demo-user';
 const save = db => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* full */ } };
 async function db() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch { /* ignore */ }
-  const d = await (await fetch('data/invite.json')).json();
+  const d = await (await fetch('invite.json')).json();
   const inv = { id: 'demo-invite', slug: 'ananya-karthik', status: 'live', tier: 'venue', brief_id: null, updated_at: now(),
     content: { hosts: d.hosts, blessing: d.blessing, headline: d.headline, city: d.city, mainDate: d.mainDate, rsvpBy: d.rsvpBy, contact: d.contact, travel: d.travel, defaultLang: 'en', sample: true },
     assets: {} };

@@ -114,14 +114,14 @@ Links opened from inside WhatsApp may open in WhatsApp's own browser. If AR does
 ```
 index.html, invite.html, dashboard.html, studio.html   pages
 invite.js, world.js, dashboard.js, studio.js           page logic (no build step)
-lib/api.js            data layer: Supabase, or demo mode in the browser
-lib/scene-builder.js  builds the AR/3D scene (GLB) in the browser
-lib/ui.js, app.css    shared UI
-fonts.css             web fonts (Noto Sans, Noto Sans Telugu, Rozha One, Ramaraja)
-config.js             your Supabase URL and publishable (anon) key
-supabase/             schema.sql (tables, security, guest functions), seed.sql (demo)
-assets/couple.svg     sample couple illustration
-data/invite.json      demo-mode data
+api.js              data layer: Supabase, or demo mode in the browser
+scene-builder.js    builds the AR/3D scene (GLB) in the browser
+ui.js, app.css      shared UI
+fonts.css           web fonts (Noto Sans, Noto Sans Telugu, Rozha One, Ramaraja)
+config.js           your Supabase URL and publishable (anon) key
+supabase/           schema.sql (tables, security, guest functions), seed.sql (demo); not used by the website
+couple.svg          sample couple illustration
+invite.json         demo-mode data
 ```
 
 Libraries load from the jsDelivr CDN, pinned to exact versions: three.js 0.163, model-viewer 3.5, supabase-js 2.120, qrcode-generator 2.0.4 and Fontsource fonts.

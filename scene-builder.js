@@ -75,7 +75,7 @@ const ball = (r, p, sc = [1, 1, 1]) => { const g = new THREE.IcosahedronGeometry
  */
 export async function buildScene({ couple = null, sign, font = '"Noto Sans","Noto Sans Telugu",sans-serif' }) {
   if (document.fonts) await document.fonts.ready;
-  const img = await loadImage(couple instanceof Blob ? URL.createObjectURL(couple) : (couple || 'assets/couple.svg'));
+  const img = await loadImage(couple instanceof Blob ? URL.createObjectURL(couple) : (couple || 'couple.svg'));
   const root = new THREE.Group(); root.name = 'AstraWeaveInvite';
 
   // Rangoli disc on the floor, centred slightly in front of the arch

@@ -1,6 +1,6 @@
 // Host dashboard: guest households, per-event access, WhatsApp share kit, RSVP summary, team.
-import { api } from './lib/api.js';
-import { $, $$, esc, tx, toast, fmtDay, fmtTime, inviteUrl, copy, download, csvCell, parseCsv, shell } from './lib/ui.js';
+import { api } from './api.js';
+import { $, $$, esc, tx, toast, fmtDay, fmtTime, inviteUrl, copy, download, csvCell, parseCsv, shell } from './ui.js';
 
 const LANGS = { en: 'English', te: 'Telugu', hi: 'Hindi' };
 const SIDES = ['bride', 'groom', 'both'];

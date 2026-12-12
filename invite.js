@@ -1,6 +1,6 @@
 // AstraWeave guest invite: invite.html?i=<invite slug>&h=<household token>.
 // Renders the 2D invite first, then lazy-loads AR (model-viewer) and the 3D world (three.js).
-import { api } from './lib/api.js';
+import { api } from './api.js';
 const T = {
   en: {
     dear: n => `Dear ${n},`, rsvpNow: 'RSVP', seeAr: 'See us in your room', enter3d: 'Walk the venue in 3D',
@@ -105,7 +105,7 @@ const own = u => u && !u.startsWith('assets/'); // uploaded files only; old demo
 const sceneUrl = () => sceneP ||= (async () => {
   const u = await api.resolveAsset(own(ASSETS.scene) ? ASSETS.scene : '');
   if (u) return u;
-  const { buildScene, signLines } = await import('./lib/scene-builder.js');
+  const { buildScene, signLines } = await import('./scene-builder.js');
   const couple = own(ASSETS.couple) ? await api.resolveAsset(ASSETS.couple) : null;
   const { glb } = await buildScene({ couple, sign: signLines(D, lang, d => fmtDay(d + 'T12:00')) });
   return URL.createObjectURL(await glb());
