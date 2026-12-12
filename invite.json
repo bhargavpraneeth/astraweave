@@ -1,0 +1,112 @@
+{
+  "_note": "Sample invite. A producer edits this file to build a couple's invite. Telugu and Hindi text needs native-speaker review before going live.",
+  "id": "ananya-karthik-2027",
+  "sample": true,
+  "hosts": {
+    "en": "Ananya & Karthik",
+    "te": "అనన్య & కార్తీక్",
+    "hi": "अनन्या और कार्तिक"
+  },
+  "blessing": {
+    "en": "With the blessings of our families",
+    "te": "మా కుటుంబాల ఆశీస్సులతో",
+    "hi": "हमारे परिवारों के आशीर्वाद से"
+  },
+  "headline": {
+    "en": "invite you to celebrate the beginning of our forever",
+    "te": "మా జీవిత ప్రయాణ ప్రారంభ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నాము",
+    "hi": "हमारे नए जीवन की शुरुआत के उत्सव में आपको आमंत्रित करते हैं"
+  },
+  "city": { "en": "Hyderabad", "te": "హైదరాబాద్", "hi": "हैदराबाद" },
+  "mainDate": "2027-02-20",
+  "rsvpBy": "2027-02-05",
+  "timezone": "Asia/Kolkata",
+  "contact": {
+    "name": { "en": "Ravi (Ananya's brother)", "te": "రవి (అనన్య సోదరుడు)", "hi": "रवि (अनन्या के भाई)" },
+    "phone": "+91 55555 01234"
+  },
+  "travel": {
+    "en": "Rajiv Gandhi International Airport is about 45 minutes from Sarovar Gardens. Rooms are held for guests at the garden's lodge until 5 February; quote 'Ananya & Karthik'.",
+    "te": "రాజీవ్ గాంధీ అంతర్జాతీయ విమానాశ్రయం నుండి సరోవర్ గార్డెన్స్ సుమారు 45 నిమిషాలు. ఫిబ్రవరి 5 వరకు అతిథుల కోసం గదులు కేటాయించబడ్డాయి; 'అనన్య & కార్తీక్' అని చెప్పండి.",
+    "hi": "राजीव गांधी अंतरराष्ट्रीय हवाई अड्डे से सरोवर गार्डन्स लगभग 45 मिनट है। 5 फ़रवरी तक मेहमानों के लिए कमरे आरक्षित हैं; 'अनन्या और कार्तिक' बताएं।"
+  },
+  "events": [
+    {
+      "id": "haldi",
+      "private": true,
+      "name": { "en": "Haldi", "te": "పసుపు వేడుక", "hi": "हल्दी" },
+      "start": "2027-02-18T09:00",
+      "end": "2027-02-18T12:00",
+      "venue": { "en": "Bride's family home, Jubilee Hills", "te": "వధువు ఇంటి వద్ద, జూబ్లీ హిల్స్", "hi": "दुल्हन का घर, जुबली हिल्स" },
+      "address": "Road No. 10, Jubilee Hills, Hyderabad",
+      "dress": { "en": "Yellow, and clothes you don't mind staining", "te": "పసుపు రంగు; మరకలు పడినా పర్వాలేని దుస్తులు", "hi": "पीला रंग, ऐसे कपड़े जिन पर दाग लग सकें" },
+      "color": "#f2b705"
+    },
+    {
+      "id": "mehendi",
+      "name": { "en": "Mehendi", "te": "మెహందీ", "hi": "मेहंदी" },
+      "start": "2027-02-18T16:00",
+      "end": "2027-02-18T20:00",
+      "venue": { "en": "Lotus Pavilion, Sarovar Gardens", "te": "లోటస్ పెవిలియన్, సరోవర్ గార్డెన్స్", "hi": "लोटस पवेलियन, सरोवर गार्डन्स" },
+      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
+      "dress": { "en": "Greens and pastels", "te": "ఆకుపచ్చ, లేత రంగులు", "hi": "हरा और हल्के रंग" },
+      "color": "#3f8f3a"
+    },
+    {
+      "id": "sangeet",
+      "name": { "en": "Sangeet", "te": "సంగీత్", "hi": "संगीत" },
+      "start": "2027-02-19T19:00",
+      "end": "2027-02-19T23:00",
+      "venue": { "en": "The Courtyard, Sarovar Gardens", "te": "ది కోర్ట్‌యార్డ్, సరోవర్ గార్డెన్స్", "hi": "द कोर्टयार्ड, सरोवर गार्डन्स" },
+      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
+      "dress": { "en": "Indo-western, dressed to dance", "te": "ఇండో-వెస్టర్న్, డ్యాన్స్‌కు తగిన దుస్తులు", "hi": "इंडो-वेस्टर्न, नाचने लायक" },
+      "color": "#c2185b"
+    },
+    {
+      "id": "wedding",
+      "name": { "en": "Wedding · Muhurtham 10:24 am", "te": "వివాహం · ముహూర్తం ఉ. 10:24", "hi": "विवाह · मुहूर्त सुबह 10:24" },
+      "start": "2027-02-20T09:00",
+      "end": "2027-02-20T13:00",
+      "venue": { "en": "Main Lawn, Sarovar Gardens", "te": "మెయిన్ లాన్, సరోవర్ గార్డెన్స్", "hi": "मेन लॉन, सरोवर गार्डन्स" },
+      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
+      "dress": { "en": "Traditional", "te": "సంప్రదాయ దుస్తులు", "hi": "पारंपरिक पोशाक" },
+      "color": "#b3121f"
+    },
+    {
+      "id": "reception",
+      "name": { "en": "Reception", "te": "రిసెప్షన్", "hi": "रिसेप्शन" },
+      "start": "2027-02-21T19:30",
+      "end": "2027-02-21T23:00",
+      "venue": { "en": "Grand Ballroom, Sarovar Gardens", "te": "గ్రాండ్ బాల్‌రూమ్, సరోవర్ గార్డెన్స్", "hi": "ग्रैंड बॉलरूम, सरोवर गार्डन्स" },
+      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
+      "dress": { "en": "Formal", "te": "ఫార్మల్", "hi": "फ़ॉर्मल" },
+      "color": "#7a1530"
+    }
+  ],
+  "households": [
+    {
+      "token": "sharma-7f3k",
+      "name": { "en": "Sharma family", "te": "శర్మ కుటుంబం", "hi": "शर्मा परिवार" },
+      "side": "bride",
+      "allowed": 4,
+      "lang": "en",
+      "events": ["haldi", "mehendi", "sangeet", "wedding", "reception"]
+    },
+    {
+      "token": "rao-q8m2",
+      "name": { "en": "Rao garu & family", "te": "రావు గారు & కుటుంబం", "hi": "राव परिवार" },
+      "side": "groom",
+      "allowed": 3,
+      "lang": "te",
+      "events": ["sangeet", "wedding", "reception"]
+    },
+    {
+      "token": "verma-2x9p",
+      "name": { "en": "Verma ji", "te": "వర్మ గారు", "hi": "वर्मा जी" },
+      "side": "groom",
+      "allowed": 2,
+      "lang": "hi",
+      "events": ["reception"]
+    }
+  ]
+}

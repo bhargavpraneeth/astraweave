@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding invitation</title>
+<meta name="description" content="An immersive wedding invitation: see the couple in your room in AR, walk the venue in 3D, and RSVP for each ceremony.">
+<meta name="theme-color" content="#4a0a17">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V14a12 12 0 0 1 24 0v16' fill='none' stroke='%23d9a83c' stroke-width='4'/%3E%3Ccircle cx='16' cy='14' r='5' fill='%23f39a0b'/%3E%3C/svg%3E">
+<link rel="modulepreload" href="invite.js">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"}}</script>
+<style>
+:root{--maroon:#4a0a17;--maroon2:#6b1022;--ivory:#f8efdd;--ink:#2b1410;--gold:#d9a83c;--mari:#f39a0b;--mute:#7b5d52;
+--disp:"Rozha One","Ramaraja",Georgia,serif;--body:"Noto Sans","Noto Sans Telugu",system-ui,sans-serif}
+:lang(te){--disp:"Ramaraja","Noto Sans Telugu",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--mari);border-color:var(--mari);color:#2b1205}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
+.band{padding-block:clamp(40px,7vw,88px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#demo{background:#1d0409;color:#f3dcc0;font-size:14px}
+#demo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:8px}
+#demo a{padding:6px 10px;border-radius:999px;text-decoration:none;border:1px solid #6b3a35}
+#demo a[aria-current]{background:#f3dcc0;color:#1d0409}
+#top{position:sticky;top:0;z-index:20;background:var(--maroon);color:var(--ivory);border-bottom:1px solid #ffffff1f}
+#top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+#top b{font-family:var(--disp);font-weight:400;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#langs{display:flex;gap:4px}
+#langs button{min-height:40px;min-width:44px;padding:4px 10px;border-radius:999px;border:1px solid #ffffff40;background:none;color:inherit;cursor:pointer}
+#langs button[aria-pressed=true]{background:var(--ivory);color:var(--maroon)}
+</style>
+<nav id="demo" aria-label="Sample invite"><div class="wrap"><span>Sample invite · view as</span><span id="demo-links"></span></div></nav>
+<header id="top"><div class="wrap"><b id="top-names"></b>
+<div id="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="te">తెలుగు</button><button data-l="hi">हिन्दी</button></div></div></header>
+
+<style>
+#hero{background:radial-gradient(120% 80% at 50% 0%,var(--maroon2),var(--maroon) 60%,#2c050d);color:var(--ivory);overflow:hidden}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;padding-block:clamp(28px,6vw,72px)}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}#hero .acts{justify-content:center}}
+.arch{position:relative;aspect-ratio:3/4;max-height:min(62vh,560px);margin-inline:auto;border-radius:999px 999px 18px 18px;
+background:radial-gradient(90% 60% at 50% 35%,#8f1a2e,#55091a);border:6px solid var(--gold);box-shadow:inset 0 0 0 10px #4a0a17,0 30px 60px #0007;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.arch::before{content:"";position:absolute;inset:-6px;border-radius:inherit;padding:14px;
+background:radial-gradient(circle,var(--mari) 42%,transparent 46%) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.95}
+.arch img{width:86%;height:auto;display:block;position:relative;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#hello{font-size:18px;color:#f6d79a;margin:0 0 10px}
+#blessing{margin:0 0 8px;font-size:16px;opacity:.85}
+#names{font-size:clamp(44px,8vw,76px)}
+#headline{font-size:clamp(18px,2.4vw,22px);margin:14px 0 18px;max-width:30ch}
+@media(max-width:760px){#headline{margin-inline:auto}}
+#when{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;color:#ffd58a;margin-bottom:22px}
+@media(max-width:760px){#when{justify-content:center}}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#hero .btn:not(.primary){color:var(--ivory)}
+</style>
+<section id="hero">
+<div class="wrap">
+<div class="arch"><img id="hero-img" src="assets/couple.svg" width="480" height="750" alt="Illustration of the couple in wedding clothes, greeting with folded hands"></div>
+<div>
+<p id="hello"></p>
+<p id="blessing"></p>
+<h1 id="names"></h1>
+<p id="headline"></p>
+<div id="when"></div>
+<div class="acts">
+<a class="btn primary" href="#rsvp" data-t="rsvpNow">RSVP</a>
+<a class="btn" href="#ar" data-t="seeAr">See us in your room</a>
+<a class="btn" href="#venue" data-t="enter3d">Walk the venue in 3D</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#events h2,#ar h2,#venue h2,#rsvp h2,#info h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:62ch}
+#ev-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ev{background:#fff;border-radius:18px;padding:20px 20px 16px;border-top:8px solid var(--c);box-shadow:0 1px 0 #0000000d,0 10px 24px -16px #4a0a1766;display:flex;flex-direction:column;gap:6px}
+.ev h3{font-size:28px;color:var(--maroon)}
+.ev .d{font-weight:600}
+.ev .v,.ev .dr{color:var(--mute);font-size:16px}
+.ev .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ev .btn{min-height:44px;padding:6px 14px;font-size:15px;border-width:1.5px;color:var(--maroon)}
+.tag{align-self:flex-start;font-size:13px;background:#f6e3b8;color:#6a3b00;border-radius:999px;padding:2px 10px}
+</style>
+<section id="events" class="band"><div class="wrap">
+<h2 data-t="eventsH">Your celebrations</h2>
+<p class="lead" id="ev-lead"></p>
+<div id="ev-list"></div>
+</div></section>
+
+<style>
+#ar{background:#2c050d;color:var(--ivory)}
+#ar .lead{color:#e8cdb3}
+#ar .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){#ar .grid{grid-template-columns:minmax(0,1fr)}}
+#mv-box{position:relative;aspect-ratio:4/5;max-height:70vh;width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#5d1424,#22040a)}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+#mv-box .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#e8cdb3}
+#ar-go{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap}
+.steps{margin:0 0 20px;padding-left:22px}
+.steps li{margin-bottom:8px}
+#qr-wrap{display:flex;gap:16px;align-items:center;background:#ffffff10;border-radius:16px;padding:14px}
+#qr{background:#fff;border-radius:10px;padding:8px;line-height:0;flex:none}
+#qr svg{width:132px;height:132px}
+#ar-note{font-size:15px;color:#e8cdb3}
+</style>
+<section id="ar" class="band"><div class="wrap">
+<h2 data-t="arH">We'll come to your home</h2>
+<p class="lead" data-t="arLead"></p>
+<div class="grid">
+<div id="mv-box"><div class="ph" id="mv-ph" data-t="arLoading">Preparing the scene…</div></div>
+<div>
+<ol class="steps">
+<li data-t="arS1">Tap “See us in your room”.</li>
+<li data-t="arS2">Allow the camera and slowly move your phone so it finds the floor.</li>
+<li data-t="arS3">Tap the floor where you want us to stand. Walk around, step close, take a photo.</li>
+</ol>
+<div id="qr-wrap"><div id="qr" aria-hidden="true"></div><p id="ar-note" data-t="arQr">On a computer? Scan this with your phone’s camera to open the invitation there.</p></div>
+</div>
+</div>
+</div></section>
+
+<style>
+#venue{background:var(--maroon);color:var(--ivory)}
+#venue .lead{color:#e8cdb3}
+#world{position:relative;height:min(78vh,640px);border-radius:22px;overflow:hidden;background:linear-gradient(#20345a,#c2603f 70%,#3a0d14)}
+#world canvas{display:block;width:100%;height:100%;touch-action:none}
+#world .cover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:20px;background:linear-gradient(#0000,#0008)}
+#world .bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#world .bar .btn{background:#2c050dcc;color:var(--ivory);border-color:#ffffff55;min-height:44px}
+#sheet{position:absolute;left:12px;right:12px;top:12px;max-width:380px;margin-inline:auto;background:var(--ivory);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px #0008}
+#sheet h3{font-size:26px;color:var(--maroon)}
+#sheet p{margin:4px 0}
+#sheet .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--maroon)}
+#w-msg{font-size:15px;color:#e8cdb3;margin-top:10px}
+</style>
+<section id="venue" class="band"><div class="wrap">
+<h2 data-t="venueH">Walk into the celebration</h2>
+<p class="lead" data-t="venueLead">Step into the courtyard at dusk. Tap a lantern to see each ceremony. With a VR headset, step right in.</p>
+<div id="world">
+<div class="cover" id="w-cover"><button class="btn primary" id="w-start" data-t="enter3d">Walk the venue in 3D</button><span data-t="w3dHint">Drag to look around · about 0.7 MB</span></div>
+</div>
+<p id="w-msg" aria-live="polite"></p>
+</div></section>
+
+<style>
+#rsvp form{display:grid;gap:14px;max-width:720px}
+#rsvp form>.btn{justify-self:start;min-width:200px}
+#for{background:#f2e2c4;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+#for b{color:var(--maroon)}
+#for button{background:none;border:0;color:var(--maroon);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+fieldset{border:0;margin:0;padding:16px 18px;background:#fff;border-radius:16px;box-shadow:0 10px 24px -18px #4a0a1766}
+legend{font-family:var(--disp);font-size:24px;color:var(--maroon);padding:0;float:left;width:100%;margin-bottom:6px}
+legend small{display:block;font-family:var(--body);font-size:14px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid #c9b49a;cursor:pointer}
+.seg input:checked+span{background:var(--maroon);color:var(--ivory);border-color:var(--maroon)}
+.seg input:focus-visible+span{outline:3px solid var(--mari);outline-offset:2px}
+.count{display:flex;align-items:center;gap:10px;margin-top:12px}
+.count button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font-size:22px;cursor:pointer}
+.count output{min-width:2ch;text-align:center;font-weight:600;font-size:20px}
+.field{display:grid;gap:6px}
+.field input,.field select,.field textarea{font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid #c9b49a;background:#fff;color:var(--ink);min-height:48px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:24px;height:24px;margin-top:3px;accent-color:var(--maroon)}
+#rsvp-err{color:#a1121f;font-weight:600;min-height:1.6em;margin:0}
+#done{background:var(--maroon);color:var(--ivory);border-radius:18px;padding:22px}
+#done h3{font-size:30px;color:#ffd58a}
+#done ul{padding-left:20px}
+</style>
+<section id="rsvp" class="band"><div class="wrap">
+<h2 data-t="rsvpH">Will you join us?</h2>
+<p class="lead" id="rsvp-lead"></p>
+<div id="done" hidden></div>
+<form id="rsvp-form" novalidate>
+<div id="for"></div>
+<div id="rsvp-events"></div>
+<div class="field"><label for="f-name" data-t="fName">Your name</label><input id="f-name" autocomplete="name" required></div>
+<div class="field"><label for="f-diet" data-t="fDiet">Food preference</label>
+<select id="f-diet"><option value="veg" data-t="dVeg">Vegetarian</option><option value="nonveg" data-t="dNon">Non-vegetarian</option><option value="jain" data-t="dJain">Jain</option><option value="vegan" data-t="dVegan">Vegan</option></select></div>
+<div class="field"><label for="f-acc" data-t="fAcc">Anything we should arrange? (wheelchair access, allergies, a ride from the airport)</label><textarea id="f-acc" rows="2"></textarea></div>
+<label class="check"><input type="checkbox" id="f-wa"><span data-t="fWa">Send me reminders and updates on WhatsApp</span></label>
+<p id="rsvp-err" role="alert"></p>
+<button class="btn primary" type="submit" data-t="send">Send RSVP</button>
+</form>
+</div></section>
+
+<style>
+#info{background:#f2e2c4}
+#info .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+#info h3{font-size:26px;color:var(--maroon);margin-bottom:6px}
+footer{background:#1d0409;color:#d9bfa6;font-size:14px;padding-block:22px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+<section id="info" class="band"><div class="wrap">
+<h2 data-t="infoH">Getting there</h2>
+<div class="cols">
+<div><h3 data-t="travelH">Travel & stay</h3><p id="travel"></p></div>
+<div><h3 data-t="contactH">Questions?</h3><p id="contact"></p></div>
+</div>
+</div></section>
+<footer><div class="wrap"><span data-t="sampleNote">Sample invite with a fictional couple, places and phone number.</span><span>Made with AstraWeave</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script type="module" src="invite.js"></script>
+</body>
+</html>
