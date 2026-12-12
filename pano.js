@@ -14,6 +14,7 @@ export const fracOf = d => { const n = d.clone().normalize(); let x = Math.atan2
  * @param {{scenes:{url:string,name:object,hotspots:{x:number,y:number,event:string}[]}[], events?:object[], label?:(e)=>string,
  *          onHotspot?:(event)=>void, edit?:boolean, onPick?:(frac)=>void, L?:()=>object, video?:string}} o
  *   video: the couple's greeting, shown on a framed screen standing in every view (and in VR); tap it for sound
+ *   visit: a green-screen greeting instead: the couple stand life-size in every venue, speaking (keyed live)
  */
 export async function mountPano(host, o) {
   const W = () => host.clientWidth, H = () => host.clientHeight;
@@ -32,7 +33,17 @@ export async function mountPano(host, o) {
 
   // The greeting video on a gold-framed screen, a little left of the starting view
   let vid = null, screenMesh = null;
-  if (o.video && !o.edit) {
+  if (o.visit && !o.edit) {
+    const { keyedVideo, measure, coupleGroup } = await import('./keyed.js');
+    const kv = keyedVideo(o.visit, { muted: true }); vid = kv.video;
+    vid.play().catch(() => {});
+    const m = await measure(vid, kv.material);
+    const g = coupleGroup(kv.material, m, 1.72);
+    // standing on the floor (eye height 1.6 m) about 3 m away, a little left of where the view starts, facing you
+    const d = dirOf(0.468, 0.5).setY(0).normalize().multiplyScalar(2.2);
+    g.position.set(d.x, -1.6, d.z); g.lookAt(0, -1.6, 0); scene.add(g);
+    screenMesh = g.children[1];
+  } else if (o.video && !o.edit) {
     vid = Object.assign(document.createElement('video'), { src: o.video, crossOrigin: 'anonymous', muted: true, loop: true, playsInline: true, autoplay: true });
     vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
     const vt = new THREE.VideoTexture(vid); vt.colorSpace = THREE.SRGBColorSpace;

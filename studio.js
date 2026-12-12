@@ -278,9 +278,10 @@ function media() {
   const panos = structuredClone(a.panos || []);
   $('#tab').innerHTML = `<div class="grid2">
     <div class="card" style="display:grid;gap:12px;align-content:start"><h3>Greeting video</h3>
-      <p class="muted" style="margin:0">15–30 seconds of the couple speaking to the camera: “Namaste! We’d love you to be with us…”. Film upright on a phone, in daylight, against a plain wall. Under 50 MB.</p>
+      <p class="muted" style="margin:0">15–30 seconds of the couple speaking to the camera: “Namaste! We’d love you to be with us…”. Film upright on a phone held still on a tripod, head to toe. For the life-size visit, stand in front of an evenly lit green cloth. Under 50 MB.</p>
       <div id="g-prev">${a.greeting ? '<video controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#000"></video>' : '<p class="muted">No greeting yet.</p>'}</div>
       <input type="file" id="g-file" accept="video/mp4,video/webm,video/quicktime">
+      <label class="checks"><label><input type="checkbox" id="g-keyed"${a.greeting?.keyed ? ' checked' : ''}>Filmed against a green screen: guests see the couple life-size in their room and in each venue, speaking</label></label>
       <div class="row"><button class="btn primary" id="g-save" disabled>Upload greeting</button>${a.greeting ? '<button class="btn ghost" id="g-del" style="color:var(--bad)">Remove</button>' : ''}</div>
       <p class="muted" id="g-msg" role="status" style="margin:0">Guests get it as an incoming call when they open the invite. On Android it plays inside the arch in their room; on iPhone it plays just before the AR scene.</p></div>
     <div class="card" style="display:grid;gap:12px;align-content:start"><h3>360° venue photos</h3>
@@ -307,10 +308,14 @@ function media() {
       const ext = (gfile.name.split('.').pop() || 'mp4').toLowerCase();
       const url = await api.uploadAsset(B.invite.id, 'greeting.' + ext, gfile);
       const purl = await api.uploadAsset(B.invite.id, 'greeting-poster.jpg', poster);
-      B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, greeting: { url, poster: purl } } });
+      B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, greeting: { url, poster: purl, keyed: $('#g-keyed').checked } } });
       await rebuildScene(undefined, say);
       say('Done. The greeting is live, and the AR scene now has the video screen.'); toast('Greeting saved');
     } catch (err) { console.error(err); say('Could not upload: ' + err.message); $('#g-save').disabled = false; }
+  };
+  $('#g-keyed').onchange = async e => {
+    if (!B.invite.assets?.greeting) return;
+    B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, greeting: { ...B.invite.assets.greeting, keyed: e.target.checked } } }); toast('Saved');
   };
   if ($('#g-del')) $('#g-del').onclick = async () => {
     if (!confirm('Remove the greeting video?')) return;

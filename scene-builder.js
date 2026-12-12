@@ -44,7 +44,7 @@ function backdropCanvas(img) {
 }
 
 // Printed welcome board: off-white card, thin gold rule, photo window, names
-function boardCanvas(lines, font, photo) {
+export function boardCanvas(lines, font = "\"Noto Sans\",\"Noto Sans Telugu\",sans-serif", photo = null) {
   const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
   const x = cv.getContext('2d');
   x.fillStyle = '#f7f1e6'; x.fillRect(0, 0, CW, CH);

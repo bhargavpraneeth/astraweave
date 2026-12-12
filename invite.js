@@ -27,6 +27,7 @@ const T = {
     infoH: 'Getting there', travelH: 'Travel & stay', contactH: 'Questions?', call: 'Call',
     panoH: 'See the venue in 360°', panoLead: 'Stand in the middle of the venue and look around. Tap a pin to see that ceremony.', panoGo: 'Look around the venue',
     panoMove: 'Move your phone', panoStill: 'Stop moving', panoFull: 'Full screen', panoHint: 'Drag to look around · pinch to zoom',
+    vLoading: 'Getting ready…', vFloor: 'Point your phone at the floor, then tap where you want us to stand.', vLook: 'We’re right here in front of you. Move your phone to look around.', vTap: 'Tap to hear us.', vAgain: 'Hear us again', vMove: 'Move us', vDesk: 'Open this invitation on your phone to have us visit you.',
     panoSound: 'Hear our message', panoMute: 'Mute', vidSound: 'Play with sound', vidMute: 'Mute',
     calling: n => `${n} ${/&|and|और/.test(n) ? 'are' : 'is'} calling you`, answer: 'Answer', later: 'Later', playMsg: 'Play our message',
     msgDone: 'Now see us in your room', placeNow: 'Place us in your room', close: 'Close',
@@ -58,6 +59,7 @@ const T = {
     infoH: 'చేరుకోవడం', travelH: 'ప్రయాణం & బస', contactH: 'సందేహాలు?', call: 'ఫోన్',
     panoH: 'వేదికను 360°లో చూడండి', panoLead: 'వేదిక మధ్యలో నిలబడి చుట్టూ చూడండి. వేడుక వివరాల కోసం పిన్‌ను నొక్కండి.', panoGo: 'వేదిక చుట్టూ చూడండి',
     panoMove: 'ఫోన్‌ను కదపండి', panoStill: 'ఆపండి', panoFull: 'పూర్తి స్క్రీన్', panoHint: 'చుట్టూ చూడటానికి లాగండి · జూమ్ కోసం పించ్ చేయండి',
+    vLoading: 'సిద్ధమవుతోంది…', vFloor: 'ఫోన్‌ను నేల వైపు చూపించి, మేము ఎక్కడ నిలబడాలో అక్కడ నొక్కండి.', vLook: 'మేము మీ ముందే ఉన్నాము. చుట్టూ చూడటానికి ఫోన్‌ను కదపండి.', vTap: 'మా మాటలు వినడానికి నొక్కండి.', vAgain: 'మళ్లీ వినండి', vMove: 'మమ్మల్ని జరపండి', vDesk: 'మేము మీ ఇంటికి రావాలంటే ఈ ఆహ్వానాన్ని మీ ఫోన్‌లో తెరవండి.',
     panoSound: 'మా సందేశం వినండి', panoMute: 'మ్యూట్', vidSound: 'శబ్దంతో చూడండి', vidMute: 'మ్యూట్',
     calling: n => `${n} మీకు కాల్ చేస్తున్నారు`, answer: 'ఎత్తండి', later: 'తర్వాత', playMsg: 'మా సందేశం చూడండి',
     msgDone: 'ఇప్పుడు మీ ఇంట్లో మమ్మల్ని చూడండి', placeNow: 'మీ గదిలో మమ్మల్ని నిలబెట్టండి', close: 'మూసివేయండి',
@@ -89,6 +91,7 @@ const T = {
     infoH: 'कैसे पहुंचें', travelH: 'यात्रा और ठहरना', contactH: 'कोई सवाल?', call: 'कॉल',
     panoH: 'वेन्यू 360° में देखें', panoLead: 'वेन्यू के बीच में खड़े होकर चारों ओर देखें। समारोह देखने के लिए पिन पर टैप करें।', panoGo: 'वेन्यू में चारों ओर देखें',
     panoMove: 'फ़ोन घुमाएं', panoStill: 'रोकें', panoFull: 'फ़ुल स्क्रीन', panoHint: 'चारों ओर देखने के लिए खींचें · ज़ूम के लिए पिंच करें',
+    vLoading: 'तैयारी हो रही है…', vFloor: 'फ़ोन को फ़र्श की ओर करें, फिर जहाँ हमें खड़ा करना हो वहाँ टैप करें।', vLook: 'हम आपके सामने हैं। चारों ओर देखने के लिए फ़ोन घुमाएं।', vTap: 'हमें सुनने के लिए टैप करें।', vAgain: 'फिर से सुनें', vMove: 'हमें हटाएं', vDesk: 'हमें अपने घर बुलाने के लिए यह निमंत्रण अपने फ़ोन पर खोलें।',
     panoSound: 'हमारा संदेश सुनें', panoMute: 'म्यूट', vidSound: 'आवाज़ के साथ चलाएं', vidMute: 'म्यूट',
     calling: n => `${n} आपको कॉल कर रहे हैं`, answer: 'उठाएं', later: 'बाद में', playMsg: 'हमारा संदेश देखें',
     msgDone: 'अब हमें अपने घर में देखें', placeNow: 'हमें अपने कमरे में खड़ा करें', close: 'बंद करें',
@@ -126,6 +129,8 @@ const SAMPLE = {
   portal: 'ev-pelli-couple.jpg', hero: 'ev-pelli-couple.jpg',
   // 15-second greeting (Telugu namaskaram, then English), streamed from the Higgsfield CDN
   greeting: { url: 'https://d8j0ntlcm91z4.cloudfront.net/user_3JRwDg6gkw1K6jBK8d5uDdNXMfC/hf_20261212_163622_accf59f1-e6f4-4824-bdfc-8706cd345ea0.mp4', poster: 'ev-pelli-couple.jpg' },
+  // the same greeting filmed on green screen: they stand life-size in the guest's room and in each venue
+  visit: 'https://d8j0ntlcm91z4.cloudfront.net/user_3JRwDg6gkw1K6jBK8d5uDdNXMfC/hf_20261212_174109_32e17cc5-5c5e-44d0-b434-c3373da7428a.mp4',
   scenes: {
     pellikoduku: sampleScene('pellikoduku', ['praneeth']),
     pellikuthuru: sampleScene('pellikuthuru', ['mona']),
@@ -363,8 +368,10 @@ async function loadAr() {
   const go = document.createElement('button');
   go.className = 'btn primary'; go.id = 'ar-go'; go.textContent = L().seeAr;
   go.onclick = async () => {
-    if (!mv.canActivateAR) { $('#ar-note').textContent = L().arNo; $('#qr-wrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     const g = greeting();
+    // The visit: their green-screen greeting, standing life-size in the guest's room and speaking
+    if (visitVideo() && (IOS || /Android/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches)) { startHomeVisit(mv); return; }
+    if (!mv.canActivateAR) { $('#ar-note').textContent = L().arNo; $('#qr-wrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     if (g && IOS) { playGreeting({ then: () => mv.activateAR(), thenLabel: L().placeNow }); return; } // Quick Look can't play video
     if (g) await startPortalVideo(mv, g);
     mv.activateAR();
@@ -435,6 +442,19 @@ async function playGreeting({ then, thenLabel }) {
   $('#gv-next').onclick = () => { close(); if (then) then(); else document.getElementById('ar').scrollIntoView({ behavior: 'smooth' }); };
 }
 
+// The green-screen greeting used for the visit (the producer marks an upload as green-screen; the sample has one)
+const visitVideo = () => ASSETS.greeting?.keyed ? ASSETS.greeting.url : (!ASSETS.greeting?.url && D?.sample ? SAMPLE.visit : null);
+async function startHomeVisit(mv) {
+  try {
+    const [{ startVisit }, { boardCanvas, signLines }] = await Promise.all([import('./ar.js'), import('./scene-builder.js')]);
+    const sc = eventScene(arEv), pic = sc?.poster || greeting()?.poster || ASSETS.hero;
+    const photo = pic ? await new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); api.resolveAsset(pic).then(u => { i.src = u; }); }) : null;
+    const card = boardCanvas(signLines(D, lang, d => fmtDay(d + 'T12:00'), sc ? arEv : null), undefined, photo);
+    stopPortalAudio();
+    await startVisit({ video: await api.resolveAsset(visitVideo()), card, L: L(), onRsvp: () => document.getElementById('rsvp').scrollIntoView({ behavior: 'smooth' }),
+      onFail: () => { $('#ar-note').textContent = L().arNo; mv.canActivateAR && mv.activateAR(); } });
+  } catch (e) { console.error(e); mv.canActivateAR && mv.activateAR(); }
+}
 async function previewVideo(mv) {
   const g = greeting(); if (!g) return;
   try {
@@ -476,7 +496,7 @@ function setupPano() {
       const resolved = await Promise.all(scenes.map(async s => ({ ...s, url: await api.resolveAsset(s.url) })));
       const g = greeting();
       pano = await mountPano(host, {
-        scenes: resolved, L, video: g ? await greetingSrc() : null,
+        scenes: resolved, L, video: g ? await greetingSrc() : null, visit: visitVideo() ? await api.resolveAsset(visitVideo()) : null,
         label: h => tx(events.find(e => e.id === h.event)?.name || '').split(' · ')[0],
         sceneName: s => tx(s.name).split(' · ')[0],
         onHotspot: id => showPanoEvent(events.find(e => e.id === id))
