@@ -181,7 +181,7 @@ const $ = s => document.querySelector(s);
 const CER = [['pellikoduku', 'Pellikoduku', 'Haldi and nalugu at the groom’s home', 'i-haldi'], ['pellikuthuru', 'Pellikuthuru', 'Haldi and nalugu at the bride’s home', 'i-haldi'],
   ['mehendi', 'Mehendi & Sangeet', 'Fairy lights and the dance floor', 'i-mehendi'], ['pelli', 'Pelli', 'Muhurtham at the temple', 'i-pelli'],
   ['vindhu', 'Vindhu Bhojanam', 'The wedding feast on banana leaf', 'i-vindhu'], ['reception', 'Reception', 'Outdoors, after sunset', 'i-reception'], ['vratham', 'Satyanarayana Vratam', 'Pooja at home', 'i-vratham']];
-$('#rail').innerHTML = CER.map(([k, n, d, i]) => `<a class="cer" href="invite.html?i=mona-praneeth&h=sharma-7f3k#ar"><div class="ph"><img src="ev-${k}-couple.jpg" alt="${n}" loading="lazy"></div><svg aria-hidden="true"><use href="art.svg#${i}"/></svg><b>${n}</b><small>${d}</small></a>`).join('');
+$('#rail').innerHTML = CER.map(([k, n, d, i]) => `<a class="cer" href="invite.html?i=mona-praneeth&h=sharma-7f3k&ev=${k}#ar"><div class="ph"><img src="ev-${k}-couple.jpg" alt="${n}" loading="lazy"></div><svg aria-hidden="true"><use href="art.svg#${i}"/></svg><b>${n}</b><small>${d}</small></a>`).join('');
 $('#b-form').onsubmit = async e => {
   e.preventDefault();
   const b = { names: $('#b-names').value.trim(), email: $('#b-email').value.trim(), phone: $('#b-phone').value.trim(), wedding_date: $('#b-date').value || null,

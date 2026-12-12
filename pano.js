@@ -91,10 +91,34 @@ export async function mountPano(host, o) {
     ui.querySelectorAll('[data-s]').forEach(b => b.onclick = () => show(+b.dataset.s));
     ui.querySelector('[data-s].on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     const g = ui.querySelector('#pano-gyro'); if (g) g.onclick = toggleGyro;
-    const f = ui.querySelector('#pano-fs'); if (f) f.onclick = () => { const r = host.requestFullscreen || host.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else r?.call(host)?.catch?.(() => {}); };
+    const f = ui.querySelector('#pano-fs'); if (f) { f.textContent = isFull() ? tr('panoExit', 'Exit full screen') : tr('panoFull', 'Full screen'); f.onclick = toggleFull; }
     const v = ui.querySelector('#pano-vr'); if (v) v.onclick = enterVr;
     const sn = ui.querySelector('#pano-snd'); if (sn) sn.onclick = toggleSound;
   }
+
+  // ---- full screen: native where the browser allows it on an element (Android, desktop);
+  // iPhone Safari doesn't, so there the view is pinned over the whole screen instead
+  if (!document.getElementById('pano-max-css')) document.head.insertAdjacentHTML('beforeend', `<style id="pano-max-css">
+    .pano-max{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;border-radius:0!important;z-index:95!important;aspect-ratio:auto!important}
+    .pano-max .pano-ui{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+    html.pano-lock,html.pano-lock body{overflow:hidden!important;overscroll-behavior:none}
+    :fullscreen .pano-ui,:-webkit-full-screen .pano-ui{padding-bottom:max(12px,env(safe-area-inset-bottom))}</style>`);
+  const nativeFull = () => document.fullscreenElement === host || document.webkitFullscreenElement === host;
+  const isFull = () => nativeFull() || host.classList.contains('pano-max');
+  const setMax = on => { host.classList.toggle('pano-max', on); document.documentElement.classList.toggle('pano-lock', on); resize(); drawUi(); };
+  async function toggleFull() {
+    if (host.classList.contains('pano-max')) return setMax(false);
+    if (nativeFull()) { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); return; }
+    const req = host.requestFullscreen || host.webkitRequestFullscreen;
+    if (req) {
+      try { await req.call(host); if (nativeFull()) { screen.orientation?.lock?.('landscape').catch(() => {}); return; } } catch {}
+    }
+    setMax(true);
+  }
+  const onFsChange = () => { resize(); drawUi(); };
+  document.addEventListener('fullscreenchange', onFsChange); document.addEventListener('webkitfullscreenchange', onFsChange);
+  const onKey = e => { if (e.key === 'Escape' && host.classList.contains('pano-max')) setMax(false); };
+  addEventListener('keydown', onKey);
 
   // ---- phone motion (device orientation -> camera quaternion)
   const zee = new THREE.Vector3(0, 0, 1), euler = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
@@ -184,6 +208,6 @@ export async function mountPano(host, o) {
     setScenes(sc, i = cur) { o.scenes = sc; if (sc.length) show(Math.min(i, sc.length - 1)); },
     refresh() { drawPins(); drawUi(); },
     look(x, y) { const d = dirOf(x, y); lon = THREE.MathUtils.radToDeg(Math.atan2(d.z, d.x)); lat = THREE.MathUtils.radToDeg(Math.asin(d.y)); },
-    destroy() { vid?.pause(); renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); renderer.dispose(); removeEventListener('deviceorientation', onOrient); host.innerHTML = ''; }
+    destroy() { vid?.pause(); renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); renderer.dispose(); removeEventListener('deviceorientation', onOrient); host.classList.remove('pano-max'); document.documentElement.classList.remove('pano-lock'); document.removeEventListener('fullscreenchange', onFsChange); document.removeEventListener('webkitfullscreenchange', onFsChange); removeEventListener('keydown', onKey); host.innerHTML = ''; }
   };
 }

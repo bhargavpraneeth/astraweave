@@ -26,7 +26,8 @@ const T = {
     doneH: 'Thank you!', doneP: 'Here’s what we have:', edit: 'Change my answer', attending: n => `attending · ${n}`, notAtt: 'not attending', tent: 'not sure yet',
     infoH: 'Getting there', travelH: 'Travel & stay', contactH: 'Questions?', call: 'Call',
     panoH: 'See the venue in 360°', panoLead: 'Stand in the middle of the venue and look around. Tap a pin to see that ceremony.', panoGo: 'Look around the venue',
-    panoMove: 'Move your phone', panoStill: 'Stop moving', panoFull: 'Full screen', panoHint: 'Drag to look around · pinch to zoom',
+    sampleBar: 'Sample invite · view as', madeWith: 'Made with AstraWeave', credits: 'Sample photos, video, décor and 360° views are AI-generated for this demo.', previewBar: 'Preview: showing every event. RSVP is switched off.', previewRsvp: 'This is a preview, so RSVP is switched off. Open a family’s own link to reply.', langLabel: 'Language', cerLabel: 'Ceremony', loadFail: 'We couldn’t load this invitation', loadFailMsg: 'Please check your connection and refresh the page.', notReady: 'This invitation isn’t ready yet', notReadyMsg: 'The family is still putting it together. Please check back soon.',
+    panoMove: 'Move your phone', panoStill: 'Stop moving', panoFull: 'Full screen', panoExit: 'Exit full screen', panoHint: 'Drag to look around · pinch to zoom',
     vLoading: 'Getting ready…', vFloor: 'Point your phone at the floor, then tap where you want us to stand.', vLook: 'We’re right here in front of you. Move your phone to look around.', vTap: 'Tap to hear us.', vAgain: 'Hear us again', vMove: 'Move us', vDesk: 'Open this invitation on your phone to have us visit you.',
     panoSound: 'Hear our message', panoMute: 'Mute', vidSound: 'Play with sound', vidMute: 'Mute',
     calling: n => `${n} ${/&|and|और/.test(n) ? 'are' : 'is'} calling you`, answer: 'Answer', later: 'Later', playMsg: 'Play our message',
@@ -58,7 +59,8 @@ const T = {
     doneH: 'ధన్యవాదాలు!', doneP: 'మీ సమాధానం:', edit: 'సమాధానం మార్చండి', attending: n => `వస్తున్నారు · ${n}`, notAtt: 'రావడం లేదు', tent: 'ఇంకా తెలియదు',
     infoH: 'చేరుకోవడం', travelH: 'ప్రయాణం & బస', contactH: 'సందేహాలు?', call: 'ఫోన్',
     panoH: 'వేదికను 360°లో చూడండి', panoLead: 'వేదిక మధ్యలో నిలబడి చుట్టూ చూడండి. వేడుక వివరాల కోసం పిన్‌ను నొక్కండి.', panoGo: 'వేదిక చుట్టూ చూడండి',
-    panoMove: 'ఫోన్‌ను కదపండి', panoStill: 'ఆపండి', panoFull: 'పూర్తి స్క్రీన్', panoHint: 'చుట్టూ చూడటానికి లాగండి · జూమ్ కోసం పించ్ చేయండి',
+    sampleBar: 'నమూనా ఆహ్వానం · ఇలా చూడండి', madeWith: 'AstraWeave తో రూపొందించబడింది', credits: 'ఈ నమూనాలోని ఫోటోలు, వీడియో, అలంకరణలు మరియు 360° దృశ్యాలు AI తో రూపొందించబడ్డాయి.', previewBar: 'ప్రివ్యూ: అన్ని వేడుకలు చూపిస్తున్నాము. RSVP ఆపివేయబడింది.', previewRsvp: 'ఇది ప్రివ్యూ, కాబట్టి RSVP ఆపివేయబడింది. జవాబు ఇవ్వడానికి కుటుంబానికి పంపిన లింక్‌ను తెరవండి.', langLabel: 'భాష', cerLabel: 'వేడుక', loadFail: 'ఈ ఆహ్వానాన్ని తెరవలేకపోయాము', loadFailMsg: 'మీ ఇంటర్నెట్ కనెక్షన్ చూసి, పేజీని రిఫ్రెష్ చేయండి.', notReady: 'ఈ ఆహ్వానం ఇంకా సిద్ధం కాలేదు', notReadyMsg: 'కుటుంబం ఇంకా దీన్ని సిద్ధం చేస్తోంది. దయచేసి కొంచెం తర్వాత చూడండి.',
+    panoMove: 'ఫోన్‌ను కదపండి', panoStill: 'ఆపండి', panoFull: 'పూర్తి స్క్రీన్', panoExit: 'పూర్తి స్క్రీన్ నుండి బయటకు', panoHint: 'చుట్టూ చూడటానికి లాగండి · జూమ్ కోసం పించ్ చేయండి',
     vLoading: 'సిద్ధమవుతోంది…', vFloor: 'ఫోన్‌ను నేల వైపు చూపించి, మేము ఎక్కడ నిలబడాలో అక్కడ నొక్కండి.', vLook: 'మేము మీ ముందే ఉన్నాము. చుట్టూ చూడటానికి ఫోన్‌ను కదపండి.', vTap: 'మా మాటలు వినడానికి నొక్కండి.', vAgain: 'మళ్లీ వినండి', vMove: 'మమ్మల్ని జరపండి', vDesk: 'మేము మీ ఇంటికి రావాలంటే ఈ ఆహ్వానాన్ని మీ ఫోన్‌లో తెరవండి.',
     panoSound: 'మా సందేశం వినండి', panoMute: 'మ్యూట్', vidSound: 'శబ్దంతో చూడండి', vidMute: 'మ్యూట్',
     calling: n => `${n} మీకు కాల్ చేస్తున్నారు`, answer: 'ఎత్తండి', later: 'తర్వాత', playMsg: 'మా సందేశం చూడండి',
@@ -90,7 +92,8 @@ const T = {
     doneH: 'धन्यवाद!', doneP: 'आपका जवाब:', edit: 'जवाब बदलें', attending: n => `आ रहे हैं · ${n}`, notAtt: 'नहीं आ रहे', tent: 'अभी पक्का नहीं',
     infoH: 'कैसे पहुंचें', travelH: 'यात्रा और ठहरना', contactH: 'कोई सवाल?', call: 'कॉल',
     panoH: 'वेन्यू 360° में देखें', panoLead: 'वेन्यू के बीच में खड़े होकर चारों ओर देखें। समारोह देखने के लिए पिन पर टैप करें।', panoGo: 'वेन्यू में चारों ओर देखें',
-    panoMove: 'फ़ोन घुमाएं', panoStill: 'रोकें', panoFull: 'फ़ुल स्क्रीन', panoHint: 'चारों ओर देखने के लिए खींचें · ज़ूम के लिए पिंच करें',
+    sampleBar: 'नमूना निमंत्रण · इस रूप में देखें', madeWith: 'AstraWeave से बनाया गया', credits: 'इस नमूने की तस्वीरें, वीडियो, सजावट और 360° दृश्य AI से बनाए गए हैं।', previewBar: 'प्रीव्यू: सभी समारोह दिखाए जा रहे हैं। RSVP बंद है।', previewRsvp: 'यह प्रीव्यू है, इसलिए RSVP बंद है। जवाब देने के लिए परिवार को भेजा गया लिंक खोलें।', langLabel: 'भाषा', cerLabel: 'समारोह', loadFail: 'यह निमंत्रण खुल नहीं सका', loadFailMsg: 'अपना इंटरनेट कनेक्शन जाँचें और पेज रीफ़्रेश करें।', notReady: 'यह निमंत्रण अभी तैयार नहीं है', notReadyMsg: 'परिवार अभी इसे तैयार कर रहा है। कृपया थोड़ी देर बाद देखें।',
+    panoMove: 'फ़ोन घुमाएं', panoStill: 'रोकें', panoFull: 'फ़ुल स्क्रीन', panoExit: 'फ़ुल स्क्रीन बंद करें', panoHint: 'चारों ओर देखने के लिए खींचें · ज़ूम के लिए पिंच करें',
     vLoading: 'तैयारी हो रही है…', vFloor: 'फ़ोन को फ़र्श की ओर करें, फिर जहाँ हमें खड़ा करना हो वहाँ टैप करें।', vLook: 'हम आपके सामने हैं। चारों ओर देखने के लिए फ़ोन घुमाएं।', vTap: 'हमें सुनने के लिए टैप करें।', vAgain: 'फिर से सुनें', vMove: 'हमें हटाएं', vDesk: 'हमें अपने घर बुलाने के लिए यह निमंत्रण अपने फ़ोन पर खोलें।',
     panoSound: 'हमारा संदेश सुनें', panoMute: 'म्यूट', vidSound: 'आवाज़ के साथ चलाएं', vidMute: 'म्यूट',
     calling: n => `${n} आपको कॉल कर रहे हैं`, answer: 'उठाएं', later: 'बाद में', playMsg: 'हमारा संदेश देखें',
@@ -155,7 +158,7 @@ const eventScene = e => (e && ASSETS.eventScenes?.[e.id]) || (e && D?.sample ? S
 const greeting = () => ASSETS.greeting?.url ? ASSETS.greeting : (D?.sample ? SAMPLE.greeting : null);
 // The AR scene for an event (or the invite's general scene): the producer's GLB if there is one, otherwise built here.
 const sceneCache = {};
-const sceneUrl = (ev = null) => sceneCache[ev?.id || '_'] ||= (async () => {
+const sceneUrl = (ev = null) => sceneCache[(ev?.id || '_') + '|' + lang] ||= (async () => {  // the sign in the scene is in the guest's language
   const sc = eventScene(ev);
   const pre = await api.resolveAsset(sc ? sc.scene || '' : (own(ASSETS.scene) ? ASSETS.scene : ''));
   if (pre) return pre;
@@ -175,8 +178,15 @@ const sceneUrl = (ev = null) => sceneCache[ev?.id || '_'] ||= (async () => {
   return URL.createObjectURL(await glb());
 })();
 const DEMO_TOKENS = [['sharma-7f3k', 'Sharma family'], ['rao-q8m2', 'Rao garu & family'], ['verma-2x9p', 'Verma ji']];
+// The sample families' names in each language (a real family's name is shown as the hosts typed it)
+const SAMPLE_NAMES = [
+  { en: 'Sharma family', te: 'శర్మ కుటుంబం', hi: 'शर्मा परिवार' },
+  { en: 'Rao garu & family', te: 'రావు గారు & కుటుంబం', hi: 'राव जी और परिवार' },
+  { en: 'Verma ji', te: 'వర్మ గారు', hi: 'वर्मा जी' }];
+const hhName = n => { const m = D?.sample && SAMPLE_NAMES.find(o => Object.values(o).includes(n)); return m ? m[lang] || m.en : tx(n); };
 
 function stop(title, body) {
+  $('#langs')?.setAttribute('hidden', '');
   document.querySelectorAll('body > section, #demo').forEach(n => n.remove());
   document.getElementById('top').insertAdjacentHTML('afterend', `<section class="band" id="stop"><div class="wrap"><h2 style="font-size:36px;color:var(--maroon)">${esc(title)}</h2><p class="lead">${body}</p></div></section>`);
 }
@@ -188,11 +198,11 @@ async function boot() {
   if (!tok && slug === 'mona-praneeth' && !q.has('preview')) tok = DEMO_TOKENS[0][0];
   let r;
   try { r = await api.getInvite(slug, tok); }
-  catch (e) { console.error(e); stop('We couldn’t load this invitation', 'Please check your connection and refresh the page.'); return; }
-  lang = store.get('aw-lang') || 'en';
+  catch (e) { console.error(e); lang = store.get('aw-lang-' + slug) || 'en'; stop(L().loadFail, esc(L().loadFailMsg)); return; }
+  lang = store.get('aw-lang-' + slug) || 'en';
   if (r.error) {
     const c = r.contact ? `${esc(r.contact.name?.en || '')} ${esc(r.contact.phone || '')}` : '';
-    stop(r.error === 'not_live' ? 'This invitation isn’t ready yet' : T.en.noLink, r.error === 'not_live' ? 'The family is still putting it together. Please check back soon.' : c);
+    stop(r.error === 'not_live' ? L().notReady : L().noLink, r.error === 'not_live' ? esc(L().notReadyMsg) : c);
     return;
   }
   const c = r.invite.content;
@@ -204,9 +214,9 @@ async function boot() {
   if (hero) $('#hero-img').src = hero; else $('#hero .archwrap').remove();
   serverRsvp = r.rsvp;
   if (c.sample) {
-    $('#demo-links').innerHTML = DEMO_TOKENS.map(([t, n]) => `<a href="?i=${encodeURIComponent(slug)}&h=${t}"${H.token === t ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join(' ');
+    $('#demo-links').innerHTML = DEMO_TOKENS.map(([t, n]) => `<a href="?i=${encodeURIComponent(slug)}&h=${t}" data-n="${esc(n)}"${H.token === t ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join(' ');
   } else $('#demo').remove();
-  if (PREVIEW) document.getElementById('top').insertAdjacentHTML('afterend', '<p id="pv" style="margin:0;background:#f6e8e4;color:#6d3f43;text-align:center;padding:8px 16px;font-weight:500">Preview: showing every event. RSVP is switched off.</p>');
+  if (PREVIEW) document.getElementById('top').insertAdjacentHTML('afterend', '<p id="pv" data-t="previewBar" style="margin:0;background:#f6e8e4;color:#6d3f43;text-align:center;padding:8px 16px;font-weight:500"></p>');
   lang = store.get('aw-lang-' + slug) || H.lang || c.defaultLang || 'en';
   document.querySelectorAll('#langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; store.set('aw-lang-' + slug, lang); render(); window.dispatchEvent(new Event('aw-lang')); });
   setupRsvp();
@@ -214,7 +224,8 @@ async function boot() {
   setupAr();
   setupGreeting();
   setupPano();
-  if (c.sample) $('#credits').textContent = 'Sample photos, video, temple backdrop and 360° view are AI-generated for this demo.';
+  const want = ({ vratham: 'satyanarayana', vratam: 'satyanarayana' })[q.get('ev')] || q.get('ev'); const wantEv = want && events.find(e => evKey(e) === want);
+  if (wantEv) { const tryOpen = () => $('#mv-box model-viewer') ? switchArEvent(wantEv) : setTimeout(tryOpen, 300); tryOpen(); }
   if (location.hash === '#ar') document.getElementById('ar').scrollIntoView();
 }
 
@@ -227,7 +238,11 @@ function render() {
   document.querySelector('[data-t=arLead]').textContent = l.arLead(tx(D.hosts));
   $('#names').textContent = tx(D.hosts);
   document.title = `${tx(D.hosts)}`;
-  $('#hello').textContent = l.dear(tx(H.name));
+  $('#hello').textContent = l.dear(hhName(H.name));
+  $('#credits').textContent = D.sample ? l.credits : '';
+  document.querySelectorAll('#demo-links a').forEach(a => { a.textContent = hhName(a.dataset.n); });
+  $('#demo')?.setAttribute('aria-label', l.sampleBar); $('#langs').setAttribute('aria-label', l.langLabel); $('#ar-evs').setAttribute('aria-label', l.cerLabel);
+  const call = $('#call'); if (call) { call.setAttribute('aria-label', l.calling(tx(D.hosts))); call.querySelector('b').textContent = l.calling(tx(D.hosts)); $('#call-no').textContent = l.later; $('#call-yes').textContent = l.answer; }
   $('#blessing').textContent = tx(D.blessing);
   $('#headline').textContent = tx(D.headline);
   const days = Math.ceil((asDate(D.mainDate + 'T00:00') - Date.now()) / 864e5);
@@ -246,7 +261,7 @@ function render() {
         <button class="btn" data-ics="${esc(e.id)}">${esc(l.cal)}</button>
       </div>
     </article>`).join('');
-  document.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => downloadIcs(D.events.find(e => e.id === b.dataset.ics)));
+  document.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => downloadIcs(events.find(e => e.id === b.dataset.ics)));
   $('#rsvp-lead').textContent = l.rsvpLead(fmtDay(D.rsvpBy + 'T12:00'));
   $('#travel').textContent = tx(D.travel);
   $('#contact').innerHTML = D.contact ? `${esc(tx(D.contact.name))}<br><a href="tel:${esc((D.contact.phone || '').replace(/\s/g, ''))}">${esc(D.contact.phone || '')}</a>` : '';
@@ -260,7 +275,7 @@ function downloadIcs(e) {
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AstraWeave//Invite//EN', 'BEGIN:VEVENT',
     `UID:${D.id}-${e.id}@astraweave`, `DTSTAMP:${z(new Date(Date.now() + 19800000).toISOString().slice(0, 16))}`,
     `DTSTART:${z(e.start)}`, `DTEND:${z(e.end)}`,
-    `SUMMARY:${tx(D.hosts)} · ${tx(e.name)}`, `LOCATION:${tx(e.venue)}, ${e.address}`.replace(/,/g, '\\,'),
+    `SUMMARY:${tx(D.hosts)} · ${tx(e.name)}`, `LOCATION:${[tx(e.venue), e.address].filter(Boolean).join(', ').replace(/[,;]/g, m => '\\' + m)}`,
     `DESCRIPTION:${(L().dress + ': ' + tx(e.dress)).replace(/,/g, '\\,')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
@@ -284,7 +299,7 @@ function setupRsvp() {
 function renderRsvp() {
   if (!draft) return;
   const l = L();
-  $('#for').innerHTML = `<span>${l.forFam(esc(tx(H.name)))} · ${esc(l.upTo(H.allowed))}</span><button type="button" id="not-you">${esc(l.notYou)}</button>`;
+  $('#for').innerHTML = `<span>${l.forFam(esc(hhName(H.name)))} · ${esc(l.upTo(H.allowed))}</span><button type="button" id="not-you">${esc(l.notYou)}</button>`;
   $('#not-you').onclick = () => { $('#rsvp-err').textContent = l.notYouMsg; };
   $('#rsvp-events').innerHTML = events.map(e => {
     const v = draft.ev[e.id];
@@ -307,7 +322,7 @@ function renderRsvp() {
 }
 async function submitRsvp(ev) {
   ev.preventDefault();
-  if (PREVIEW) { $('#rsvp-err').textContent = 'This is a preview, so RSVP is switched off. Open a family’s own link to reply.'; return; }
+  if (PREVIEW) { $('#rsvp-err').textContent = L().previewRsvp; return; }
   const l = L();
   draft.name = $('#f-name').value.trim(); draft.diet = $('#f-diet').value; draft.acc = $('#f-acc').value.trim(); draft.wa = $('#f-wa').checked;
   if (!draft.name) { $('#rsvp-err').textContent = l.errName; $('#f-name').focus(); return; }
@@ -514,6 +529,12 @@ function showPanoEvent(e) {
   if (box.parentElement !== $('#pano-host')) $('#pano-host').appendChild(box);
   box.hidden = false; box.querySelector('.x').onclick = () => { box.hidden = true; };
 }
-window.addEventListener('aw-lang', () => { drawArEvents(); const hot = $('#mv-hot'); if (hot) hot.textContent = arHot(); if (pano) pano.refresh(); const b = $('#g-play'); if (b) b.textContent = '▶ ' + L().playMsg; });
+window.addEventListener('aw-lang', async () => {
+  drawArEvents(); const hot = $('#mv-hot'); if (hot) hot.textContent = arHot(); if (pano) pano.refresh();
+  const b = $('#g-play'); if (b) b.textContent = '▶ ' + L().playMsg;
+  const snd = $('#mv-snd'); if (snd) snd.textContent = (portalAudio ? '🔇 ' + L().vidMute : '🔊 ' + L().vidSound);
+  const mv = $('#mv-box model-viewer');   // rebuild the 3D scene so the ceremony sign changes language too
+  if (mv && mv.src) { const want = await sceneUrl(arEv); if (mv.src !== want) mv.src = want; }
+});
 
 boot();
