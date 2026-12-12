@@ -29,8 +29,9 @@ body{background:var(--ivory)}
 .scr::before{content:"";position:absolute;left:0;right:0;top:58%;height:2px;background:#8e735c}
 .scr .win{position:absolute;left:10%;top:10%;width:30%;height:28%;background:linear-gradient(#bfe0f5,#eaf6ff);border:6px solid #f4ede4;border-radius:4px}
 .scr .sofa{position:absolute;right:-10%;top:44%;width:50%;height:16%;background:#6d7f8f;border-radius:12px 12px 6px 6px}
-.scr img{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);height:52%;filter:drop-shadow(0 12px 8px #0005)}
-.scr .arch{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:66%;height:60%;border:7px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:inset 0 0 0 5px var(--mari)}
+.scr .bd{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:84%;height:56%;background:url('https://images.unsplash.com/photo-1789971649652-ae5dfeeaa7b4?ixlib=rb-4.1.0&q=70&fm=jpg&w=600') center 20%/cover;border-top:5px solid #b8925a;box-shadow:0 18px 30px #0006}
+.scr img{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:62%;background:#f7f1e6;padding:6px 6px 18px;border:2px solid #b8893a;box-shadow:0 10px 18px #0007}
+/* removed */.scr .arch-x{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:66%;height:60%;border:7px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:inset 0 0 0 5px var(--mari)}
 .scr .rang{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:86%;height:13%;border-radius:50%;background:radial-gradient(circle,var(--mari) 0 18%,#faf0dc 19% 34%,var(--maroon) 35% 46%,#faf0dc 47% 62%,var(--red,#b8171f) 63% 74%,#faf0dc 75%)}
 .scr .ui{position:absolute;left:8%;right:8%;bottom:4%;background:#2c050de6;color:#fff3dc;border-radius:999px;text-align:center;font-size:13px;padding:8px;font-weight:600}
 .scr .reticle{position:absolute;left:50%;bottom:16%;width:30%;height:5%;transform:translateX(-50%);border:2px dashed #fff;border-radius:50%;opacity:.8}
@@ -60,17 +61,17 @@ footer a{color:#f3dcc0}
 <section id="hero"><div class="wrap">
 <div>
 <h1>Your wedding invitation, standing in their living room.</h1>
-<p>Families open your WhatsApp invite, point their phone at the floor, and you appear life-size under a marigold arch to invite them in person. Then they walk the venue in 3D and RSVP for each ceremony.</p>
+<p>Families open your WhatsApp invite, point their phone at the floor, and you appear life-size under a marigold arch to invite them in person. Then they look around the real venue in 360° and RSVP for each ceremony.</p>
 <div class="row"><a class="btn mari" href="invite.html?i=ananya-karthik">Open a live demo</a><a class="btn" href="#brief">Plan ours</a></div>
 </div>
-<div class="phone" aria-label="Phone showing the couple standing in a living room in AR"><div class="scr"><div class="win"></div><div class="sofa"></div><div class="rang"></div><div class="arch"></div><img src="couple.svg" alt=""><div class="ui">Tap the floor to place us</div></div></div>
+<div class="phone" aria-label="Phone showing the couple's welcome board and garland backdrop placed in a living room"><div class="scr"><div class="win"></div><div class="sofa"></div><div class="bd"></div><img src="demo-couple.webp" alt=""><div class="ui">Tap the floor to place us</div></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2 style="font-size:clamp(30px,4.4vw,44px)">One link per family. Everything inside it.</h2>
 <div class="feat">
 <div class="card"><h3>We come to your home</h3><p class="muted" style="margin:0">AR on Android and iPhone. No app to install: the family taps a link and the couple appears on their floor.</p></div>
-<div class="card"><h3>Walk the venue</h3><p class="muted" style="margin:0">A 3D courtyard at dusk with a lantern for each ceremony. Drag on a phone, or step in with a VR headset.</p></div>
+<div class="card"><h3>Look around the venue</h3><p class="muted" style="margin:0">Real 360° photos of each venue, with a pin for every ceremony. Move your phone to look around, or step in with a VR headset.</p></div>
 <div class="card"><h3>RSVP per ceremony</h3><p class="muted" style="margin:0">Haldi, Sangeet, Muhurtham, Reception: each family answers for the events they’re invited to, within their headcount.</p></div>
 <div class="card"><h3>English, Telugu, Hindi</h3><p class="muted" style="margin:0">Each family gets the invite in their language, and the WhatsApp message to match.</p></div>
 </div>
@@ -83,7 +84,7 @@ footer a{color:#f3dcc0}
 
 <section id="demos" class="band"><div class="wrap">
 <h2 style="font-size:clamp(30px,4.4vw,44px)">See it the way three different families would</h2>
-<p style="color:#e8cdb3;max-width:60ch">A sample wedding with a fictional couple. Each link is a different household with different ceremonies and a different language. Open one on your phone to try the AR.</p>
+<p style="color:#e8cdb3;max-width:60ch">A sample invitation for Praneeth & Mona. Each link is a different household with different ceremonies and a different language. Open one on your phone to try the AR.</p>
 <div class="feat">
 <div class="card"><h3>Sharma family</h3><p>All five ceremonies, including the private Haldi at home. English.</p><a class="btn" href="invite.html?i=ananya-karthik&h=sharma-7f3k">Open invite</a></div>
 <div class="card"><h3>Rao garu & family</h3><p>Sangeet, Wedding and Reception. Telugu.</p><a class="btn" href="invite.html?i=ananya-karthik&h=rao-q8m2">Open invite</a></div>
@@ -107,7 +108,7 @@ footer a{color:#f3dcc0}
 <p class="muted">We’ll reply within a day with a preview plan and payment link.</p>
 <form id="b-form" novalidate>
 <div class="grid2">
-<label class="f"><span>Your names</span><input id="b-names" required placeholder="Ananya & Karthik" maxlength="200"></label>
+<label class="f"><span>Your names</span><input id="b-names" required placeholder="Praneeth & Mona" maxlength="200"></label>
 <label class="f"><span>Wedding date</span><input id="b-date" type="date"></label>
 <label class="f"><span>Email</span><input id="b-email" type="email" required autocomplete="email"></label>
 <label class="f"><span>WhatsApp number</span><input id="b-phone" type="tel" autocomplete="tel"></label>

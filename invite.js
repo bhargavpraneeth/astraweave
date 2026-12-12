@@ -1,12 +1,12 @@
 // AstraWeave guest invite: invite.html?i=<invite slug>&h=<household token>.
-// Renders the 2D invite first, then lazy-loads AR (model-viewer) and the 3D world (three.js).
+// Renders the 2D invite first, then lazy-loads AR (model-viewer) and the 360° venue viewer (three.js).
 import { api } from './api.js';
 const T = {
   en: {
     dear: n => `Dear ${n},`, rsvpNow: 'RSVP', seeAr: 'See us in your room', enter3d: 'Walk the venue in 3D',
     eventsH: 'Your celebrations', evLead: n => `You're invited to ${n} ${n === 1 ? 'ceremony' : 'ceremonies'}.`,
     dress: 'Dress', map: 'Directions', cal: 'Add to calendar', privateTag: 'Family only — please don’t share this address',
-    arH: "We'll come to your home", arLead: n => `Point your phone at the floor and ${n} appear life-size in your room, under a marigold arch, to invite you in person.`,
+    arH: "We'll come to your home", arLead: n => `Point your phone at the floor and ${n} appear in your room, with their welcome board and a marigold garland backdrop, to invite you in person.`,
     arLoading: 'Preparing the scene…', arS1: 'Tap “See us in your room”.', arS2: 'Allow the camera and slowly move your phone so it finds the floor.',
     arS3: 'Tap the floor where you want us to stand. Walk around, step close, take a photo.',
     arQr: 'On a computer? Scan this with your phone’s camera to open the invitation there.',
@@ -25,14 +25,18 @@ const T = {
     errName: 'Please add your name.', errAns: 'Please answer for each celebration.',
     doneH: 'Thank you!', doneP: 'Here’s what we have:', edit: 'Change my answer', attending: n => `attending · ${n}`, notAtt: 'not attending', tent: 'not sure yet',
     infoH: 'Getting there', travelH: 'Travel & stay', contactH: 'Questions?', call: 'Call',
-    sampleNote: 'Sample invite with a fictional couple, places and phone number.', noLink: 'This invitation link isn’t active. Please ask the family for your invitation.',
+    panoH: 'See the venue in 360°', panoLead: 'Stand in the middle of the venue and look around. Tap a pin to see that ceremony.', panoGo: 'Look around the venue',
+    panoMove: 'Move your phone', panoStill: 'Stop moving', panoFull: 'Full screen', panoHint: 'Drag to look around · pinch to zoom',
+    calling: n => `${n} ${/&|and|और/.test(n) ? 'are' : 'is'} calling you`, answer: 'Answer', later: 'Later', playMsg: 'Play our message',
+    msgDone: 'Now see us in your room', placeNow: 'Place us in your room', close: 'Close',
+    sampleNote: 'Sample invite. The places and phone number are made up.', noLink: 'This invitation link isn’t active. Please ask the family for your invitation.',
     days: n => `${n} days to go`, netErr: 'Couldn’t send. Check your connection and try again.', locale: 'en-IN'
   },
   te: {
     dear: n => `ప్రియమైన ${n},`, rsvpNow: 'హాజరు తెలపండి', seeAr: 'మీ ఇంట్లో మమ్మల్ని చూడండి', enter3d: 'వేదికను 3Dలో చూడండి',
     eventsH: 'మీ వేడుకలు', evLead: n => `మీరు ${n} వేడుకలకు ఆహ్వానితులు.`,
     dress: 'దుస్తులు', map: 'దారి', cal: 'క్యాలెండర్‌లో చేర్చండి', privateTag: 'కుటుంబానికి మాత్రమే — ఈ చిరునామాను పంచుకోకండి',
-    arH: 'మేమే మీ ఇంటికి వస్తాం', arLead: n => `మీ ఫోన్‌ను నేల వైపు చూపండి — ${n} బంతి పూల తోరణం కింద మీ గదిలో నిలబడి మిమ్మల్ని స్వయంగా ఆహ్వానిస్తారు.`,
+    arH: 'మేమే మీ ఇంటికి వస్తాం', arLead: n => `మీ ఫోన్‌ను నేల వైపు చూపండి — ${n} స్వాగత బోర్డు, బంతి పూల దండల నేపథ్యంతో మీ గదిలోకే వచ్చి మిమ్మల్ని స్వయంగా ఆహ్వానిస్తారు.`,
     arLoading: 'దృశ్యం సిద్ధమవుతోంది…', arS1: '“మీ ఇంట్లో మమ్మల్ని చూడండి” నొక్కండి.', arS2: 'కెమెరాకు అనుమతి ఇచ్చి, నేల కనిపించే వరకు ఫోన్‌ను నెమ్మదిగా కదపండి.',
     arS3: 'మేము నిలబడాల్సిన చోట నేలపై నొక్కండి. చుట్టూ తిరగండి, దగ్గరగా రండి, ఫోటో తీసుకోండి.',
     arQr: 'కంప్యూటర్‌లో ఉన్నారా? ఈ కోడ్‌ను మీ ఫోన్ కెమెరాతో స్కాన్ చేయండి.',
@@ -51,14 +55,18 @@ const T = {
     errName: 'దయచేసి మీ పేరు రాయండి.', errAns: 'దయచేసి ప్రతి వేడుకకు సమాధానం ఇవ్వండి.',
     doneH: 'ధన్యవాదాలు!', doneP: 'మీ సమాధానం:', edit: 'సమాధానం మార్చండి', attending: n => `వస్తున్నారు · ${n}`, notAtt: 'రావడం లేదు', tent: 'ఇంకా తెలియదు',
     infoH: 'చేరుకోవడం', travelH: 'ప్రయాణం & బస', contactH: 'సందేహాలు?', call: 'ఫోన్',
-    sampleNote: 'కల్పిత జంట, ప్రదేశాలు, ఫోన్ నంబర్‌తో నమూనా ఆహ్వానం.', noLink: 'ఈ ఆహ్వాన లింక్ పనిచేయడం లేదు. దయచేసి కుటుంబాన్ని అడగండి.',
+    panoH: 'వేదికను 360°లో చూడండి', panoLead: 'వేదిక మధ్యలో నిలబడి చుట్టూ చూడండి. వేడుక వివరాల కోసం పిన్‌ను నొక్కండి.', panoGo: 'వేదిక చుట్టూ చూడండి',
+    panoMove: 'ఫోన్‌ను కదపండి', panoStill: 'ఆపండి', panoFull: 'పూర్తి స్క్రీన్', panoHint: 'చుట్టూ చూడటానికి లాగండి · జూమ్ కోసం పించ్ చేయండి',
+    calling: n => `${n} మీకు కాల్ చేస్తున్నారు`, answer: 'ఎత్తండి', later: 'తర్వాత', playMsg: 'మా సందేశం చూడండి',
+    msgDone: 'ఇప్పుడు మీ ఇంట్లో మమ్మల్ని చూడండి', placeNow: 'మీ గదిలో మమ్మల్ని నిలబెట్టండి', close: 'మూసివేయండి',
+    sampleNote: 'నమూనా ఆహ్వానం. ప్రదేశాలు, ఫోన్ నంబర్ కల్పితం.', noLink: 'ఈ ఆహ్వాన లింక్ పనిచేయడం లేదు. దయచేసి కుటుంబాన్ని అడగండి.',
     days: n => `ఇంకా ${n} రోజులు`, netErr: 'పంపలేకపోయాం. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి.', locale: 'te-IN'
   },
   hi: {
     dear: n => `प्रिय ${n},`, rsvpNow: 'जवाब दें', seeAr: 'हमें अपने घर में देखें', enter3d: 'वेन्यू 3D में देखें',
     eventsH: 'आपके समारोह', evLead: n => `आप ${n} ${n === 1 ? 'समारोह' : 'समारोहों'} में आमंत्रित हैं।`,
     dress: 'पोशाक', map: 'रास्ता', cal: 'कैलेंडर में जोड़ें', privateTag: 'केवल परिवार के लिए — यह पता साझा न करें',
-    arH: 'हम आपके घर आएंगे', arLead: n => `फ़ोन को फ़र्श की ओर करें — ${n} गेंदे के तोरण के नीचे आपके कमरे में खड़े होकर आपको आमंत्रित करेंगे।`,
+    arH: 'हम आपके घर आएंगे', arLead: n => `फ़ोन को फ़र्श की ओर करें — ${n} अपने स्वागत बोर्ड और गेंदे की मालाओं के साथ आपके कमरे में आकर आपको आमंत्रित करेंगे।`,
     arLoading: 'दृश्य तैयार हो रहा है…', arS1: '“हमें अपने घर में देखें” दबाएं।', arS2: 'कैमरे की अनुमति दें और फ़ोन को धीरे-धीरे घुमाएं ताकि फ़र्श मिल जाए।',
     arS3: 'जहां हमें खड़ा करना है, फ़र्श पर टैप करें। चारों ओर घूमें, पास आएं, फ़ोटो लें।',
     arQr: 'कंप्यूटर पर हैं? इस कोड को फ़ोन के कैमरे से स्कैन करें।',
@@ -77,7 +85,11 @@ const T = {
     errName: 'कृपया अपना नाम लिखें।', errAns: 'कृपया हर समारोह के लिए जवाब दें।',
     doneH: 'धन्यवाद!', doneP: 'आपका जवाब:', edit: 'जवाब बदलें', attending: n => `आ रहे हैं · ${n}`, notAtt: 'नहीं आ रहे', tent: 'अभी पक्का नहीं',
     infoH: 'कैसे पहुंचें', travelH: 'यात्रा और ठहरना', contactH: 'कोई सवाल?', call: 'कॉल',
-    sampleNote: 'काल्पनिक जोड़े, जगहों और फ़ोन नंबर के साथ नमूना निमंत्रण।', noLink: 'यह निमंत्रण लिंक सक्रिय नहीं है। कृपया परिवार से पूछें।',
+    panoH: 'वेन्यू 360° में देखें', panoLead: 'वेन्यू के बीच में खड़े होकर चारों ओर देखें। समारोह देखने के लिए पिन पर टैप करें।', panoGo: 'वेन्यू में चारों ओर देखें',
+    panoMove: 'फ़ोन घुमाएं', panoStill: 'रोकें', panoFull: 'फ़ुल स्क्रीन', panoHint: 'चारों ओर देखने के लिए खींचें · ज़ूम के लिए पिंच करें',
+    calling: n => `${n} आपको कॉल कर रहे हैं`, answer: 'उठाएं', later: 'बाद में', playMsg: 'हमारा संदेश देखें',
+    msgDone: 'अब हमें अपने घर में देखें', placeNow: 'हमें अपने कमरे में खड़ा करें', close: 'बंद करें',
+    sampleNote: 'नमूना निमंत्रण। जगहें और फ़ोन नंबर काल्पनिक हैं।', noLink: 'यह निमंत्रण लिंक सक्रिय नहीं है। कृपया परिवार से पूछें।',
     days: n => `${n} दिन बाकी`, netErr: 'भेजा नहीं जा सका। इंटरनेट जांचकर फिर कोशिश करें।', locale: 'hi-IN'
   }
 };
@@ -101,13 +113,26 @@ const fmtTime = s => asDate(s).toLocaleTimeString(L().locale, { hour: 'numeric',
 
 let ASSETS = {}, PREVIEW = false, sceneP = null;
 const own = u => u && !u.startsWith('assets/'); // uploaded files only; old demo paths aren't shipped
-// The AR / 3D scene: the uploaded GLB if the producer built one, otherwise built here in the browser.
+// Sample invite: the demo host's cut-out, portrait and a 360° view of the courtyard
+const SAMPLE = {
+  portal: 'demo-couple.webp', hero: 'demo-couple.webp',
+  // Real 360° photos from Poly Haven (CC0), standing in for the couple's own venue
+  panos: [
+    { url: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/symmetrical_garden.jpg', name: { en: 'Garden', te: 'తోట', hi: 'बगीचा' }, hotspots: [{ key: 'haldi', x: 0.44, y: 0.49 }, { key: 'mehendi', x: 0.56, y: 0.49 }] },
+    { url: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/old_hall.jpg', name: { en: 'Palace hall', te: 'ప్యాలెస్ హాల్', hi: 'पैलेस हॉल' }, hotspots: [{ key: 'sangeet', x: 0.43, y: 0.5 }, { key: 'wedding', x: 0.5, y: 0.47 }] },
+    { url: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ballroom.jpg', name: { en: 'Ballroom', te: 'బాల్‌రూమ్', hi: 'बॉलरूम' }, hotspots: [{ key: 'reception', x: 0.5, y: 0.48 }] }
+  ]
+};
+const greeting = () => ASSETS.greeting?.url ? ASSETS.greeting : null;
+// The AR scene: the uploaded GLB if the producer built one, otherwise built here in the browser.
 const sceneUrl = () => sceneP ||= (async () => {
   const u = await api.resolveAsset(own(ASSETS.scene) ? ASSETS.scene : '');
   if (u) return u;
   const { buildScene, signLines } = await import('./scene-builder.js');
-  const couple = own(ASSETS.couple) ? await api.resolveAsset(ASSETS.couple) : null;
-  const { glb } = await buildScene({ couple, sign: signLines(D, lang, d => fmtDay(d + 'T12:00')) });
+  const couple = own(ASSETS.couple) && ASSETS.coupleFull ? await api.resolveAsset(ASSETS.couple) : null;
+  const g = greeting(), pic = g?.poster || ASSETS.hero || ASSETS.couple;
+  const portal = own(pic) ? await api.resolveAsset(pic) : (D.sample ? SAMPLE.portal : null);
+  const { glb } = await buildScene({ couple, portal: portal || null, sign: signLines(D, lang, d => fmtDay(d + 'T12:00')) });
   return URL.createObjectURL(await glb());
 })();
 const DEMO_TOKENS = [['sharma-7f3k', 'Sharma family'], ['rao-q8m2', 'Rao garu & family'], ['verma-2x9p', 'Verma ji']];
@@ -136,8 +161,8 @@ async function boot() {
   H = r.household; PREVIEW = !!r.preview;
   events = r.events;
   ASSETS = r.invite.assets || {};
-  const hero = own(ASSETS.hero || ASSETS.couple) ? await api.resolveAsset(ASSETS.hero || ASSETS.couple) : '';
-  if (hero) $('#hero-img').src = hero;
+  const hero = own(ASSETS.hero || ASSETS.couple) ? await api.resolveAsset(ASSETS.hero || ASSETS.couple) : (c.sample ? SAMPLE.hero : '');
+  if (hero) $('#hero-img').src = hero; else $('#hero .arch').remove();
   serverRsvp = r.rsvp;
   if (c.sample) {
     $('#demo-links').innerHTML = DEMO_TOKENS.map(([t, n]) => `<a href="?i=${encodeURIComponent(slug)}&h=${t}"${H.token === t ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join(' ');
@@ -148,7 +173,9 @@ async function boot() {
   setupRsvp();
   render();
   setupAr();
-  $('#w-start').onclick = startWorld;
+  setupGreeting();
+  setupPano();
+  if (c.sample) $('#credits').innerHTML = 'Photos: <a href="https://unsplash.com/photos/EEeGY0XgNSw" target="_blank" rel="noopener">Sangram Rakate / Unsplash</a> · 360° views: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>';
   if (location.hash === '#ar') document.getElementById('ar').scrollIntoView();
 }
 
@@ -237,11 +264,10 @@ function renderRsvp() {
   });
   const btn = $('#rsvp-form button[type=submit]');
   btn.textContent = serverRsvp ? l.update : l.send;
-  btn.disabled = PREVIEW;
 }
 async function submitRsvp(ev) {
   ev.preventDefault();
-  if (PREVIEW) return;
+  if (PREVIEW) { $('#rsvp-err').textContent = 'This is a preview, so RSVP is switched off. Open a family’s own link to reply.'; return; }
   const l = L();
   draft.name = $('#f-name').value.trim(); draft.diet = $('#f-diet').value; draft.acc = $('#f-acc').value.trim(); draft.wa = $('#f-wa').checked;
   if (!draft.name) { $('#rsvp-err').textContent = l.errName; $('#f-name').focus(); return; }
@@ -251,15 +277,16 @@ async function submitRsvp(ev) {
   try {
     const res = await api.submitRsvp(H.token, draft);
     if (res.error) { $('#rsvp-err').textContent = res.error === 'answers' ? l.errAns : res.error === 'name' ? l.errName : l.noLink; return; }
-    serverRsvp = res; showDone(res);
+    serverRsvp = res; showDone(res, true);
   } catch (e) { console.error(e); $('#rsvp-err').textContent = l.netErr; }
   finally { btn.disabled = false; }
 }
-function showDone(rec) {
+function showDone(rec, scroll = false) {
   const l = L();
   const line = e => { const v = rec.ev[e.id] || {}; return `<li><b>${esc(tx(e.name))}</b> — ${esc(v.s === 'yes' ? l.attending(v.n) : v.s === 'no' ? l.notAtt : l.tent)}</li>`; };
   $('#done').innerHTML = `<h3>${esc(l.doneH)}</h3><p>${esc(l.doneP)}</p><ul>${events.map(line).join('')}</ul><button class="btn" id="re-edit" style="color:var(--ivory)">${esc(l.edit)}</button>`;
   $('#done').hidden = false; $('#rsvp-form').hidden = true;
+  if (scroll) $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
   $('#re-edit').onclick = () => { $('#done').hidden = true; $('#rsvp-form').hidden = false; renderRsvp(); };
 }
 window.addEventListener('aw-lang', () => { if (serverRsvp && !$('#done').hidden) showDone(serverRsvp); });
@@ -288,43 +315,110 @@ async function loadAr() {
   const mv = document.createElement('model-viewer');
   Object.entries({
     src: await sceneUrl(), alt: tx(D.hosts), ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-placement': 'floor', 'ar-scale': 'fixed',
-    'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '20deg 78deg 5.2m', 'camera-target': '0.3m 1.2m 0.2m', 'field-of-view': '32deg',
+    'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '0deg 82deg 5.6m', 'camera-target': '0m 1.25m 0m', 'field-of-view': '32deg',
     'shadow-intensity': '1', 'shadow-softness': '0.8', exposure: '0.9', 'environment-image': 'neutral', 'auto-rotate': '', 'auto-rotate-delay': '2500', 'rotation-per-second': '12deg',
     'interaction-prompt': 'none', 'xr-environment': ''
   }).forEach(([k, v]) => mv.setAttribute(k, v));
   mv.innerHTML = `<span slot="ar-button" hidden></span>
-    <div slot="hotspot-title" data-position="0 2.75 -0.1" data-normal="0 0 1" id="mv-hot" style="background:#4a0a17e6;color:#fff3dc;padding:6px 12px;border-radius:999px;font:600 14px var(--body);white-space:nowrap;pointer-events:none">${esc(L().arHot)}</div>
+    <div slot="hotspot-title" data-position="0 2.85 -0.45" data-normal="0 0 1" id="mv-hot" style="background:#4a0a17e6;color:#fff3dc;padding:6px 12px;border-radius:999px;font:600 14px var(--body);white-space:nowrap;pointer-events:none">${esc(L().arHot)}</div>
     <div slot="progress-bar"></div>`;
   const go = document.createElement('button');
   go.className = 'btn primary'; go.id = 'ar-go'; go.textContent = L().seeAr;
-  go.onclick = () => {
-    if (mv.canActivateAR) mv.activateAR();
-    else { $('#ar-note').textContent = L().arNo; $('#qr-wrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  go.onclick = async () => {
+    if (!mv.canActivateAR) { $('#ar-note').textContent = L().arNo; $('#qr-wrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    const g = greeting();
+    if (g && IOS) { playGreeting({ then: () => mv.activateAR(), thenLabel: L().placeNow }); return; } // Quick Look can't play video
+    if (g) await startPortalVideo(mv, g);
+    mv.activateAR();
   };
+  mv.addEventListener('ar-status', e => { if (e.detail.status === 'not-presenting') stopPortalAudio(); });
   mv.addEventListener('load', () => { $('#mv-ph') && $('#mv-ph').remove(); }, { once: true });
   mv.addEventListener('error', () => { $('#mv-ph') && ($('#mv-ph').textContent = L().arNo); });
   mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('#ar-note').textContent = L().arNo; });
   $('#mv-box').append(mv, go);
 }
 
-// ---------------- 3D world ----------------
-async function startWorld() {
-  const msg = $('#w-msg');
-  const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-  if (!gl) { msg.textContent = L().w3dNoGl; return; }
-  $('#w-cover').innerHTML = `<span>${esc(L().arLoading)}</span>`;
-  try {
-    const { mountWorld } = await import('./world.js');
-    await mountWorld($('#world'), {
-      events, tx: o => tx(o), fmtDay, fmtTime, L, sceneUrl: await sceneUrl(),
-      fpsCheck: !new URLSearchParams(location.search).has('test'),
-      onFallback: () => { msg.textContent = L().w3dFail; }
-    });
-    $('#w-cover').remove();
-  } catch (err) {
-    console.error(err);
-    $('#w-cover').innerHTML = `<span>${esc(L().w3dNoGl)}</span>`;
-  }
+// ---------------- Greeting video ----------------
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let greetUrl = null, portalAudio = null;
+async function greetingSrc() { return greetUrl ||= await api.resolveAsset(greeting().url); }
+
+function setupGreeting() {
+  const g = greeting(); if (!g) return;
+  const acts = $('#hero .acts');
+  acts.insertAdjacentHTML('afterbegin', `<button class="btn primary" id="g-play" type="button">▶ ${esc(L().playMsg)}</button>`);
+  $('#g-play').onclick = () => playGreeting({});
+  const key = 'aw-greeted-' + D.id + '-' + H.token;
+  if (!store.get(key) && !PREVIEW) setTimeout(async () => {
+    const poster = await api.resolveAsset(g.poster || ASSETS.hero || '') || $('#hero-img').src;
+    document.body.insertAdjacentHTML('beforeend', `<div id="call" role="dialog" aria-label="${esc(L().calling(tx(D.hosts)))}">
+      <img src="${esc(poster)}" alt=""><b>${esc(L().calling(tx(D.hosts)))}</b>
+      <div class="row"><button class="btn" id="call-no" type="button">${esc(L().later)}</button><button class="btn primary" id="call-yes" type="button">${esc(L().answer)}</button></div></div>`);
+    store.set(key, 1);
+    $('#call-no').onclick = () => $('#call').remove();
+    $('#call-yes').onclick = () => { $('#call').remove(); playGreeting({}); };
+  }, 1400);
 }
+
+async function playGreeting({ then, thenLabel }) {
+  const src = await greetingSrc();
+  document.body.insertAdjacentHTML('beforeend', `<div id="gv" role="dialog"><video playsinline controls autoplay src="${esc(src)}"></video>
+    <div class="row"><button class="btn" id="gv-x" type="button">${esc(L().close)}</button>
+    <button class="btn primary" id="gv-next" type="button">${esc(thenLabel || L().msgDone)}</button></div></div>`);
+  const v = $('#gv video'); v.play().catch(() => {});
+  const close = () => { v.pause(); $('#gv')?.remove(); };
+  $('#gv-x').onclick = close;
+  $('#gv-next').onclick = () => { close(); if (then) then(); else document.getElementById('ar').scrollIntoView({ behavior: 'smooth' }); };
+}
+
+// Android WebXR: the greeting plays on the arch-shaped portal in the guest's room, with sound.
+async function startPortalVideo(mv, g) {
+  try {
+    const src = await greetingSrc();
+    const m = mv.model?.materials.find(x => x.name === 'portal');
+    if (m) { const t = await mv.createVideoTexture(src); m.pbrMetallicRoughness.baseColorTexture.setTexture(t); }
+    stopPortalAudio();
+    portalAudio = Object.assign(document.createElement('video'), { src, playsInline: true, loop: true });
+    portalAudio.style.display = 'none'; document.body.appendChild(portalAudio);
+    await portalAudio.play();
+  } catch (e) { console.warn('greeting in AR', e); }
+}
+function stopPortalAudio() { if (portalAudio) { portalAudio.pause(); portalAudio.remove(); portalAudio = null; } }
+
+// ---------------- 360° venue ----------------
+function panoScenes() {
+  const list = (ASSETS.panos && ASSETS.panos.length) ? ASSETS.panos : (D.sample ? SAMPLE.panos : []);
+  const mine = new Set(events.map(e => e.id));
+  const byKey = k => events.find(e => (e.name.en || '').toLowerCase().startsWith(k));
+  return list.map(s => ({ ...s, hotspots: (s.hotspots || []).map(h => ({ ...h, event: h.key ? byKey(h.key)?.id : h.event })).filter(h => mine.has(h.event)) }));
+}
+function setupPano() {
+  const scenes = panoScenes();
+  if (!scenes.length) { $('#pano').remove(); return; }
+  $('#p-go').onclick = async () => {
+    const host = $('#pano-host'); host.innerHTML = '';
+    try {
+      const { mountPano } = await import('./pano.js');
+      const resolved = await Promise.all(scenes.map(async s => ({ ...s, url: await api.resolveAsset(s.url) })));
+      pano = await mountPano(host, {
+        scenes: resolved, L,
+        label: h => tx(events.find(e => e.id === h.event)?.name || '').split(' · ')[0],
+        sceneName: s => tx(s.name),
+        onHotspot: id => showPanoEvent(events.find(e => e.id === id))
+      });
+    } catch (e) { console.error(e); host.innerHTML = `<div class="cover"><span>${esc(L().w3dNoGl)}</span></div>`; }
+  };
+}
+let pano = null;
+function showPanoEvent(e) {
+  if (!e) return;
+  const box = $('#pano-sheet');
+  box.innerHTML = `<button class="x" type="button" aria-label="${esc(L().close)}">×</button><h3>${esc(tx(e.name))}</h3>
+    <p><b>${esc(fmtDay(e.start))}</b><br>${esc(fmtTime(e.start))} – ${esc(fmtTime(e.end))}</p><p>${esc(tx(e.venue))}</p>
+    <p>${esc(L().dress)}: ${esc(tx(e.dress))}</p><p style="margin-top:10px"><a class="btn primary" href="#rsvp">${esc(L().rsvpNow)}</a></p>`;
+  if (box.parentElement !== $('#pano-host')) $('#pano-host').appendChild(box);
+  box.hidden = false; box.querySelector('.x').onclick = () => { box.hidden = true; };
+}
+window.addEventListener('aw-lang', () => { if (pano) pano.refresh(); const b = $('#g-play'); if (b) b.textContent = '▶ ' + L().playMsg; });
 
 boot();

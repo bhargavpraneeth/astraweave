@@ -77,10 +77,10 @@ function render() {
     <p style="margin:0"><a href="studio.html">← All invitations</a></p>
     <div class="spread" style="margin-top:6px"><div><h1>${esc(tx(i.content.hosts) || i.slug)}</h1><p class="muted" style="margin:4px 0 0">/${esc(i.slug)} · ${esc(TIERS[i.tier])}</p></div>
       <div class="row"><span class="chip ${esc(i.status)}">${esc(i.status)}</span><a class="btn small" target="_blank" rel="noopener" href="${esc(inviteUrl(i.slug, '', '&preview=1'))}">Preview</a></div></div>
-    <div class="tabs" role="tablist">${[['details', 'Details'], ['events', 'Events'], ['ar', 'Couple & AR'], ['people', 'People'], ['publish', 'Publish']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${[['details', 'Details'], ['events', 'Events'], ['ar', 'Couple & AR'], ['media', 'Greeting & 360°'], ['people', 'People'], ['publish', 'Publish']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
     <div id="tab"></div></div>`;
   $$('[data-tab]').forEach(b => b.onclick = () => { if (dirty && !confirm('Leave without saving?')) return; dirty = false; tab = b.dataset.tab; render(); });
-  ({ details, events, ar, people, publish })[tab]();
+  ({ details, events, ar, media, people, publish })[tab]();
 }
 
 const i18nRow = (key, label, obj = {}, area = false) => `<div class="k" style="font-weight:600">${label}</div>${L3.map(([l, n]) => area
@@ -164,10 +164,11 @@ function ar() {
   let cut = null;
   $('#tab').innerHTML = `<div class="grid2">
     <div class="card" style="display:grid;gap:12px"><h3>1. The couple</h3>
-      <p class="muted" style="margin:0">Upload one full-length photo of the couple standing together, facing the camera, with the background removed (a transparent PNG). About 1000 × 1600 px works well.</p>
+      <p class="muted" style="margin:0">Upload a photo of the couple with the background removed (a transparent PNG). It goes on the welcome board in the AR scene. If it’s head-to-toe, they can also stand life-size beside the board.</p>
       <div class="cut" id="cut-prev">${a.couple ? '<img alt="Current cut-out" id="cut-img">' : '<span class="muted">No photo yet. The sample illustration is used.</span>'}</div>
       <input type="file" id="cut-file" accept="image/png,image/webp">
-      <h3>2. Sign language</h3>
+      <label class="checks"><label><input type="checkbox" id="cut-full"${a.coupleFull ? ' checked' : ''}>Head-to-toe photo: also stand them life-size beside the board</label></label>
+      <h3>2. Welcome board language</h3>
       <select id="sign-lang">${L3.map(([k, v]) => `<option value="${k}"${(B.invite.content.defaultLang || 'en') === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
       <button class="btn primary" id="build">Build AR scene</button><p class="muted" id="b-msg" role="status" style="margin:0"></p></div>
     <div class="card" style="display:grid;gap:10px"><h3>Preview</h3>
@@ -183,28 +184,151 @@ function ar() {
   $('#build').onclick = async () => {
     const btn = $('#build'), msg = $('#b-msg'); btn.disabled = true;
     try {
-      msg.textContent = 'Building the scene…';
-      const { buildScene, signLines } = await import('./scene-builder.js');
-      let coupleSrc = cut;
-      if (!coupleSrc && a.couple) coupleSrc = await api.resolveAsset(a.couple);
-      const lang = $('#sign-lang').value;
-      const { glb } = await buildScene({ couple: coupleSrc, sign: signLines(B.invite.content, lang, d => fmtDay(d, { en: 'en-IN', te: 'te-IN', hi: 'hi-IN' }[lang])) });
-      const blob = await glb();
-      msg.textContent = `Uploading (${(blob.size / 1e6).toFixed(1)} MB)…`;
-      const assets = { ...a };
-      if (cut) { const u = await api.uploadAsset(B.invite.id, 'couple.png', cut); assets.couple = u; assets.hero = u; }
-      assets.scene = await api.uploadAsset(B.invite.id, 'scene.glb', blob);
+      const assets = { ...B.invite.assets };
+      assets.coupleFull = $('#cut-full').checked;
+      if (cut) { msg.textContent = 'Uploading the photo…'; const u = await api.uploadAsset(B.invite.id, 'couple.png', cut); assets.couple = u; assets.hero = u; }
       B.invite = await api.saveInvite(B.invite.id, { assets });
+      await rebuildScene($('#sign-lang').value, t => { msg.textContent = t; });
       msg.textContent = 'Done. The new scene is live on this invitation.';
-      showModel(assets.scene);
+      showModel(B.invite.assets.scene);
     } catch (err) { console.error(err); msg.textContent = 'Could not build: ' + err.message; }
     finally { btn.disabled = false; }
   };
 }
+// Builds the AR scene from the saved photo / greeting and uploads it. With a greeting video the
+// couple appears on an arch-shaped screen (the video plays there in Android AR); otherwise as a standee.
+async function rebuildScene(lang = B.invite.content.defaultLang || 'en', say = () => {}) {
+  say('Building the scene…');
+  const a = B.invite.assets || {};
+  const { buildScene, signLines } = await import('./scene-builder.js');
+  const couple = a.couple && a.coupleFull ? await api.resolveAsset(a.couple) : null;
+  const pic = a.greeting?.poster || a.hero || a.couple;
+  const portal = pic ? await api.resolveAsset(pic) : null;
+  const { glb } = await buildScene({ couple, portal, sign: signLines(B.invite.content, lang, d => fmtDay(d, { en: 'en-IN', te: 'te-IN', hi: 'hi-IN' }[lang])) });
+  const blob = await glb();
+  say(`Uploading the scene (${(blob.size / 1e6).toFixed(1)} MB)…`);
+  const scene = await api.uploadAsset(B.invite.id, 'scene.glb', blob);
+  B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, scene } });
+}
+
+// ------------------------------------------------------------ greeting video + 360° venue
+function media() {
+  const a = B.invite.assets || {};
+  const panos = structuredClone(a.panos || []);
+  $('#tab').innerHTML = `<div class="grid2">
+    <div class="card" style="display:grid;gap:12px;align-content:start"><h3>Greeting video</h3>
+      <p class="muted" style="margin:0">15–30 seconds of the couple speaking to the camera: “Namaste! We’d love you to be with us…”. Film upright on a phone, in daylight, against a plain wall. Under 50 MB.</p>
+      <div id="g-prev">${a.greeting ? '<video controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#000"></video>' : '<p class="muted">No greeting yet.</p>'}</div>
+      <input type="file" id="g-file" accept="video/mp4,video/webm,video/quicktime">
+      <div class="row"><button class="btn primary" id="g-save" disabled>Upload greeting</button>${a.greeting ? '<button class="btn ghost" id="g-del" style="color:var(--bad)">Remove</button>' : ''}</div>
+      <p class="muted" id="g-msg" role="status" style="margin:0">Guests get it as an incoming call when they open the invite. On Android it plays inside the arch in their room; on iPhone it plays just before the AR scene.</p></div>
+    <div class="card" style="display:grid;gap:12px;align-content:start"><h3>360° venue photos</h3>
+      <p class="muted" style="margin:0">Upload a 360° photo (2:1 panorama, JPG) from a 360° camera or a phone panorama app. Then add a pin for each ceremony by choosing it and tapping the photo.</p>
+      <div class="grid2"><input type="file" id="p-file" accept="image/jpeg,image/webp,image/png"><input id="p-name" placeholder="Name, e.g. Main lawn"></div>
+      <button class="btn" id="p-add" disabled>Add 360° photo</button><p class="muted" id="p-msg" role="status" style="margin:0"></p>
+      <div id="p-list"></div></div></div>
+    <div class="card" id="p-edit" style="margin-top:14px" hidden></div>`;
+
+  if (a.greeting) api.resolveAsset(a.greeting.url).then(u => { const v = $('#g-prev video'); if (v) v.src = u; });
+  let gfile = null;
+  $('#g-file').onchange = e => {
+    gfile = e.target.files[0]; if (!gfile) return;
+    if (gfile.size > 50e6) { toast('That video is over 50 MB. Trim it or export at 1080p.'); gfile = null; return; }
+    $('#g-prev').innerHTML = `<video controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#000" src="${URL.createObjectURL(gfile)}"></video>`;
+    $('#g-save').disabled = false;
+  };
+  $('#g-save').onclick = async () => {
+    const say = t => { $('#g-msg').textContent = t; }; $('#g-save').disabled = true;
+    try {
+      say('Taking a poster frame…');
+      const poster = await posterFrame($('#g-prev video'));
+      say('Uploading the video…');
+      const ext = (gfile.name.split('.').pop() || 'mp4').toLowerCase();
+      const url = await api.uploadAsset(B.invite.id, 'greeting.' + ext, gfile);
+      const purl = await api.uploadAsset(B.invite.id, 'greeting-poster.jpg', poster);
+      B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, greeting: { url, poster: purl } } });
+      await rebuildScene(undefined, say);
+      say('Done. The greeting is live, and the AR scene now has the video screen.'); toast('Greeting saved');
+    } catch (err) { console.error(err); say('Could not upload: ' + err.message); $('#g-save').disabled = false; }
+  };
+  if ($('#g-del')) $('#g-del').onclick = async () => {
+    if (!confirm('Remove the greeting video?')) return;
+    const assets = { ...B.invite.assets }; delete assets.greeting;
+    B.invite = await api.saveInvite(B.invite.id, { assets });
+    await rebuildScene(undefined, t => { $('#g-msg').textContent = t; }); media();
+  };
+
+  // 360° photos
+  let pfile = null;
+  $('#p-file').onchange = e => { pfile = e.target.files[0]; $('#p-add').disabled = !pfile; };
+  $('#p-add').onclick = async () => {
+    const say = t => { $('#p-msg').textContent = t; };
+    if (pfile.size > 30e6) { say('Please use a photo under 30 MB.'); return; }
+    const img = await createImageBitmap(pfile).catch(() => null);
+    if (!img) { say('That file isn’t an image this browser can read.'); return; }
+    if (Math.abs(img.width / img.height - 2) > 0.15) say(`This photo is ${img.width}×${img.height}. 360° photos are twice as wide as they are tall, so it may look stretched.`);
+    $('#p-add').disabled = true;
+    try {
+      const url = await api.uploadAsset(B.invite.id, 'venue-360.' + (pfile.type.split('/')[1] || 'jpg'), pfile);
+      panos.push({ url, name: { en: $('#p-name').value.trim() || `View ${panos.length + 1}` }, hotspots: [] });
+      await savePanos(); say('Added. Now place the ceremony pins below.'); drawList(); editPano(panos.length - 1);
+    } catch (err) { say('Could not upload: ' + err.message); }
+    finally { $('#p-add').disabled = false; }
+  };
+  const savePanos = async () => { B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, panos } }); };
+  const evName = id => tx(B.events.find(e => e.id === id)?.name || '').split(' · ')[0] || 'Removed event';
+  function drawList() {
+    $('#p-list').innerHTML = panos.map((p, k) => `<div class="spread" style="border-top:1px solid var(--line);padding:8px 0"><div><b>${esc(tx(p.name))}</b><div class="muted" style="font-size:13px">${p.hotspots.length} pins${p.hotspots.length ? ': ' + p.hotspots.map(h => esc(evName(h.event))).join(', ') : ''}</div></div>
+      <div class="row"><button class="btn small" data-pe="${k}">Edit pins</button><button class="btn small ghost" data-pd="${k}" style="color:var(--bad)">Delete</button></div></div>`).join('') || '<p class="muted">No 360° photos yet.</p>';
+    $$('[data-pe]').forEach(b => b.onclick = () => editPano(+b.dataset.pe));
+    $$('[data-pd]').forEach(b => b.onclick = async () => { if (!confirm('Delete this 360° photo?')) return; panos.splice(+b.dataset.pd, 1); await savePanos(); $('#p-edit').hidden = true; drawList(); });
+  }
+  let viewer = null;
+  async function editPano(k) {
+    const p = panos[k], box = $('#p-edit'); box.hidden = false;
+    viewer?.destroy();
+    box.innerHTML = `<div class="spread"><h3>Pins on “${esc(tx(p.name))}”</h3><div class="row">
+        <label class="f" style="min-width:220px"><span>Ceremony to place</span><select id="pe-ev">${B.events.map(e => `<option value="${esc(e.id)}">${esc(tx(e.name).split(' · ')[0])}</option>`).join('')}</select></label></div></div>
+      <p class="muted" style="margin:6px 0 10px">Drag to look around. Tap the photo where this ceremony happens to drop its pin there. Tapping again for the same ceremony moves its pin.</p>
+      <div id="pe-host" style="position:relative;height:460px;border-radius:14px;overflow:hidden;background:#14060a"></div>
+      <div id="pe-pins" class="row" style="margin-top:10px"></div>`;
+    const pinsList = () => {
+      $('#pe-pins').innerHTML = p.hotspots.map((h, i) => `<span class="chip">${esc(evName(h.event))} <button class="btn ghost small" data-hx="${i}" aria-label="Remove pin" style="min-height:24px;padding:0 4px">×</button></span>`).join('') || '<span class="muted">No pins yet.</span>';
+      $$('[data-hx]').forEach(b => b.onclick = async () => { p.hotspots.splice(+b.dataset.hx, 1); await savePanos(); viewer.refresh(); pinsList(); drawList(); });
+    };
+    pinsList();
+    const { mountPano } = await import('./pano.js');
+    viewer = await mountPano($('#pe-host'), {
+      scenes: [{ ...p, url: await api.resolveAsset(p.url) }], edit: true, label: h => evName(h.event),
+      onPick: async f => {
+        const ev = $('#pe-ev').value;
+        p.hotspots = p.hotspots.filter(h => h.event !== ev).concat({ event: ev, x: +f.x.toFixed(4), y: +f.y.toFixed(4) });
+        viewer.setScenes([{ ...p, url: await api.resolveAsset(p.url) }], 0); await savePanos(); pinsList(); drawList(); toast('Pin placed');
+      }
+    });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  drawList();
+}
+
+// First good frame of the greeting (about 1 s in), as a JPEG, for the AR screen and the incoming-call card
+function posterFrame(video) {
+  return new Promise((res, rej) => {
+    const v = video; const go = () => {
+      const c = document.createElement('canvas'); const k = Math.min(1, 1080 / Math.max(v.videoWidth, v.videoHeight));
+      c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error('No frame')), 'image/jpeg', 0.85);
+    };
+    const seek = () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); v.addEventListener('seeked', go, { once: true }); };
+    if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+    setTimeout(() => rej(new Error('This video format can’t be read in this browser. Try an MP4.')), 15000);
+  });
+}
+
 async function showModel(url) {
   await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer-module.min.js');
   const src = await api.resolveAsset(url);
-  $('#mv-slot').innerHTML = `<model-viewer src="${esc(src)}" camera-controls auto-rotate camera-orbit="20deg 78deg 5.2m" camera-target="0.3m 1.2m 0.2m" field-of-view="32deg" shadow-intensity="1" exposure="0.9" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"></model-viewer>`;
+  $('#mv-slot').innerHTML = `<model-viewer src="${esc(src)}" camera-controls auto-rotate camera-orbit="0deg 82deg 5.6m" camera-target="0m 1.25m 0m" field-of-view="32deg" shadow-intensity="1" exposure="0.9" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"></model-viewer>`;
 }
 
 function people() {

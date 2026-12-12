@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wedding invitation</title>
-<meta name="description" content="An immersive wedding invitation: see the couple in your room in AR, walk the venue in 3D, and RSVP for each ceremony.">
+<meta name="description" content="An immersive wedding invitation: see the couple in your room in AR, look around the venue in 360°, and RSVP for each ceremony.">
 <meta name="theme-color" content="#4a0a17">
 <link rel="stylesheet" href="fonts.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V14a12 12 0 0 1 24 0v16' fill='none' stroke='%23d9a83c' stroke-width='4'/%3E%3Ccircle cx='16' cy='14' r='5' fill='%23f39a0b'/%3E%3C/svg%3E">
@@ -52,10 +52,9 @@ a{color:inherit}
 #hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;padding-block:clamp(28px,6vw,72px)}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}#hero .acts{justify-content:center}}
 .arch{position:relative;aspect-ratio:3/4;max-height:min(62vh,560px);margin-inline:auto;border-radius:999px 999px 18px 18px;
-background:radial-gradient(90% 60% at 50% 35%,#8f1a2e,#55091a);border:6px solid var(--gold);box-shadow:inset 0 0 0 10px #4a0a17,0 30px 60px #0007;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.arch::before{content:"";position:absolute;inset:-6px;border-radius:inherit;padding:14px;
+background:radial-gradient(90% 60% at 50% 35%,#8f1a2e,#55091a);border:3px solid var(--gold);box-shadow:inset 0 0 0 8px #4a0a17,inset 0 0 0 9px #d9a83c88,0 30px 60px #0007;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 background:radial-gradient(circle,var(--mari) 42%,transparent 46%) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.95}
-.arch img{width:86%;height:auto;display:block;position:relative;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.arch img{width:auto;max-width:88%;max-height:94%;height:auto;display:block;position:relative;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 #hello{font-size:18px;color:#f6d79a;margin:0 0 10px}
 #blessing{margin:0 0 8px;font-size:16px;opacity:.85}
@@ -69,7 +68,7 @@ background:radial-gradient(circle,var(--mari) 42%,transparent 46%) 0 0/22px 22px
 </style>
 <section id="hero">
 <div class="wrap">
-<div class="arch"><img id="hero-img" src="couple.svg" width="480" height="750" alt="Illustration of the couple in wedding clothes, greeting with folded hands"></div>
+<div class="arch"><img id="hero-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="480" height="750" alt="The couple"></div>
 <div>
 <p id="hello"></p>
 <p id="blessing"></p>
@@ -79,14 +78,14 @@ background:radial-gradient(circle,var(--mari) 42%,transparent 46%) 0 0/22px 22px
 <div class="acts">
 <a class="btn primary" href="#rsvp" data-t="rsvpNow">RSVP</a>
 <a class="btn" href="#ar" data-t="seeAr">See us in your room</a>
-<a class="btn" href="#venue" data-t="enter3d">Walk the venue in 3D</a>
+<a class="btn" href="#pano" data-t="panoH">See the venue in 360°</a>
 </div>
 </div>
 </div>
 </section>
 
 <style>
-#events h2,#ar h2,#venue h2,#rsvp h2,#info h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+#events h2,#ar h2,#pano h2,#rsvp h2,#info h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
 .lead{color:var(--mute);margin:0 0 26px;max-width:62ch}
 #ev-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .ev{background:#fff;border-radius:18px;padding:20px 20px 16px;border-top:8px solid var(--c);box-shadow:0 1px 0 #0000000d,0 10px 24px -16px #4a0a1766;display:flex;flex-direction:column;gap:6px}
@@ -135,27 +134,41 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 </div>
 </div></section>
 
+
+
 <style>
-#venue{background:var(--maroon);color:var(--ivory)}
-#venue .lead{color:#e8cdb3}
-#world{position:relative;height:min(78vh,640px);border-radius:22px;overflow:hidden;background:linear-gradient(#20345a,#c2603f 70%,#3a0d14)}
-#world canvas{display:block;width:100%;height:100%;touch-action:none}
-#world .cover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:20px;background:linear-gradient(#0000,#0008)}
-#world .bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#world .bar .btn{background:#2c050dcc;color:var(--ivory);border-color:#ffffff55;min-height:44px}
-#sheet{position:absolute;left:12px;right:12px;top:12px;max-width:380px;margin-inline:auto;background:var(--ivory);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px #0008}
-#sheet h3{font-size:26px;color:var(--maroon)}
-#sheet p{margin:4px 0}
-#sheet .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--maroon)}
-#w-msg{font-size:15px;color:#e8cdb3;margin-top:10px}
+#pano{background:#2c050d;color:var(--ivory)}
+#pano .lead{color:#e8cdb3}
+#pano-host{position:relative;height:min(78vh,620px);border-radius:22px;overflow:hidden;background:#14060a center/cover}
+#pano-host canvas{display:block;width:100%;height:100%;cursor:grab}
+#pano-host .cover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:20px;background:linear-gradient(#0000,#0009)}
+#pano-host.loading::after{content:"";position:absolute;inset:0;background:#0006}
+.pano-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pano-pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;margin:-14px 0 0 -60px;width:120px}
+.pano-pin .dot{width:28px;height:28px;border-radius:50%;background:var(--mari);border:3px solid #fff;box-shadow:0 0 0 6px #f39a0b55;animation:pp 1.8s infinite}
+@keyframes pp{50%{box-shadow:0 0 0 12px #f39a0b22}}
+.pano-pin .lbl{background:#2c050de6;color:#fff3dc;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px;white-space:nowrap}
+.pano-ui{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;pointer-events:none}
+.pano-ui>div{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.pano-ui .btn{background:#2c050dcc;color:var(--ivory);border-color:#ffffff55;min-height:44px}
+.pano-ui .btn.on{background:var(--ivory);color:var(--maroon)}
+#pano-sheet{position:absolute;left:12px;right:12px;top:12px;max-width:380px;margin-inline:auto;background:var(--ivory);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px #0008;z-index:3}
+#pano-sheet h3{font-size:26px;color:var(--maroon)}#pano-sheet p{margin:4px 0}
+#pano-sheet .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--maroon)}
+#call{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(360px,calc(100vw - 24px));background:#1d0409f2;color:#fff3dc;border-radius:24px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:10px 14px;align-items:center;box-shadow:0 24px 50px #000a;animation:ring .5s ease-out}
+#call img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#6b1022;border:2px solid var(--gold)}
+#call b{font-size:17px}
+#call .row{grid-column:1/-1;display:flex;gap:10px}#call .row .btn{flex:1;color:#fff3dc}#call .row .primary{background:#2f9e48;border-color:#2f9e48;color:#fff}
+@keyframes ring{from{transform:translate(-50%,40px);opacity:0}}
+#gv{position:fixed;inset:0;z-index:60;background:#000e;display:grid;place-items:center;align-content:center;gap:14px;padding:16px}
+#gv video{max-width:min(100%,520px);max-height:74vh;border-radius:18px;background:#000}
+#gv .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#gv .btn{color:#fff3dc}
 </style>
-<section id="venue" class="band"><div class="wrap">
-<h2 data-t="venueH">Walk into the celebration</h2>
-<p class="lead" data-t="venueLead">Step into the courtyard at dusk. Tap a lantern to see each ceremony. With a VR headset, step right in.</p>
-<div id="world">
-<div class="cover" id="w-cover"><button class="btn primary" id="w-start" data-t="enter3d">Walk the venue in 3D</button><span data-t="w3dHint">Drag to look around · about 0.7 MB</span></div>
-</div>
-<p id="w-msg" aria-live="polite"></p>
+<section id="pano" class="band"><div class="wrap">
+<h2 data-t="panoH">See the venue in 360°</h2>
+<p class="lead" data-t="panoLead"></p>
+<div id="pano-host"><div class="cover"><button class="btn primary" id="p-go" data-t="panoGo">Look around the venue</button><span data-t="panoHint"></span></div></div>
+<div id="pano-sheet" hidden></div>
 </div></section>
 
 <style>
@@ -216,7 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 <div><h3 data-t="contactH">Questions?</h3><p id="contact"></p></div>
 </div>
 </div></section>
-<footer><div class="wrap"><span data-t="sampleNote">Sample invite with a fictional couple, places and phone number.</span><span>Made with AstraWeave</span></div></footer>
+<footer><div class="wrap"><span data-t="sampleNote">Sample invite. The places and phone number are made up.</span><span id="credits"></span><span>Made with AstraWeave</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
 <script src="config.js"></script>

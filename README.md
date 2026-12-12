@@ -26,7 +26,7 @@ Setup takes about 15 minutes and both services have free plans.
 1. Sign up at https://supabase.com and create a new project. Choose the **Mumbai** region so it's fast in India. Save the database password somewhere safe.
 2. Open **SQL Editor → New query**.
    - Paste the whole of `supabase/schema.sql` and click **Run**.
-   - Do the same with `supabase/seed.sql`. This adds the Ananya & Karthik demo invitation.
+   - Do the same with `supabase/seed.sql`. This adds the Praneeth & Mona demo invitation.
 3. Run one more query to make yourself a producer and the host of the demo. Replace both emails with yours:
    ```sql
    insert into public.admins (email) values ('you@example.com');
