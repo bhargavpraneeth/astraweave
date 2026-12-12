@@ -110,6 +110,11 @@ background:radial-gradient(circle,var(--mari) 42%,transparent 46%) 0 0/22px 22px
 #mv-box{position:relative;aspect-ratio:4/5;max-height:70vh;width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#5d1424,#22040a)}
 model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
 #mv-box .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#e8cdb3}
+#ar-evs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+#ar-evs::-webkit-scrollbar{display:none}
+.evtab{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#f6e7d3;font:600 15px var(--body);cursor:pointer;white-space:nowrap}
+.evtab[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+#mv-box.busy::after{content:"";position:absolute;inset:0;background:#22040a99 center/40px no-repeat;z-index:3}
 #ar-go{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap}
 .steps{margin:0 0 20px;padding-left:22px}
 .steps li{margin-bottom:8px}
@@ -121,6 +126,7 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 <section id="ar" class="band"><div class="wrap">
 <h2 data-t="arH">We'll come to your home</h2>
 <p class="lead" data-t="arLead"></p>
+<div id="ar-evs" class="evtabs" role="group" aria-label="Ceremony" hidden></div>
 <div class="grid">
 <div id="mv-box"><div class="ph" id="mv-ph" data-t="arLoading">Preparing the scene…</div></div>
 <div>
@@ -150,6 +156,12 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 .pano-pin .lbl{background:#2c050de6;color:#fff3dc;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px;white-space:nowrap}
 .pano-ui{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;pointer-events:none}
 .pano-ui>div{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.pano-ui{flex-direction:column;align-items:stretch;min-width:0}
+.pano-ui>div{min-width:0}
+.pano-ui .pano-scenes{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+.pano-ui .pano-scenes::-webkit-scrollbar{display:none}
+.pano-ui .pano-scenes .btn{flex:none;white-space:nowrap}
+.pano-ui .pano-tools{justify-content:flex-end}
 .pano-ui .btn{background:#2c050dcc;color:var(--ivory);border-color:#ffffff55;min-height:44px}
 .pano-ui .btn.on{background:var(--ivory);color:var(--maroon)}
 #pano-sheet{position:absolute;left:12px;right:12px;top:12px;max-width:380px;margin-inline:auto;background:var(--ivory);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px #0008;z-index:3}

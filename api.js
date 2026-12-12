@@ -82,7 +82,7 @@ const save = db => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catc
 async function db() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch { /* ignore */ }
   const d = await (await fetch('invite.json')).json();
-  const inv = { id: 'demo-invite', slug: 'ananya-karthik', status: 'live', tier: 'venue', brief_id: null, updated_at: now(),
+  const inv = { id: 'demo-invite', slug: 'mona-praneeth', status: 'live', tier: 'venue', brief_id: null, updated_at: now(),
     content: { hosts: d.hosts, blessing: d.blessing, headline: d.headline, city: d.city, mainDate: d.mainDate, rsvpBy: d.rsvpBy, contact: d.contact, travel: d.travel, defaultLang: 'en', sample: true },
     assets: {} };
   const events = d.events.map((e, i) => ({ id: 'ev-' + e.id, invite_id: inv.id, sort: i, private: !!e.private, name: e.name, start_local: e.start, end_local: e.end, venue: e.venue, address: e.address, dress: e.dress, color: e.color }));

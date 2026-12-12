@@ -77,10 +77,10 @@ function render() {
     <p style="margin:0"><a href="studio.html">← All invitations</a></p>
     <div class="spread" style="margin-top:6px"><div><h1>${esc(tx(i.content.hosts) || i.slug)}</h1><p class="muted" style="margin:4px 0 0">/${esc(i.slug)} · ${esc(TIERS[i.tier])}</p></div>
       <div class="row"><span class="chip ${esc(i.status)}">${esc(i.status)}</span><a class="btn small" target="_blank" rel="noopener" href="${esc(inviteUrl(i.slug, '', '&preview=1'))}">Preview</a></div></div>
-    <div class="tabs" role="tablist">${[['details', 'Details'], ['events', 'Events'], ['ar', 'Couple & AR'], ['media', 'Greeting & 360°'], ['people', 'People'], ['publish', 'Publish']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${[['details', 'Details'], ['events', 'Events'], ['scenes', 'Event scenes'], ['ar', 'Default AR'], ['media', 'Greeting & 360°'], ['people', 'People'], ['publish', 'Publish']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
     <div id="tab"></div></div>`;
   $$('[data-tab]').forEach(b => b.onclick = () => { if (dirty && !confirm('Leave without saving?')) return; dirty = false; tab = b.dataset.tab; render(); });
-  ({ details, events, ar, media, people, publish })[tab]();
+  ({ details, events, scenes, ar, media, people, publish })[tab]();
 }
 
 const i18nRow = (key, label, obj = {}, area = false) => `<div class="k" style="font-weight:600">${label}</div>${L3.map(([l, n]) => area
@@ -164,7 +164,7 @@ function ar() {
   let cut = null;
   $('#tab').innerHTML = `<div class="grid2">
     <div class="card" style="display:grid;gap:12px"><h3>1. The couple</h3>
-      <p class="muted" style="margin:0">Upload a photo of the couple with the background removed (a transparent PNG). It goes on the welcome board in the AR scene. If it’s head-to-toe, they can also stand life-size beside the board.</p>
+      <p class="muted" style="margin:0">Used for any ceremony without its own scene (see Event scenes). Upload a photo of the couple with the background removed (a transparent PNG). It goes on the welcome board in the AR scene. If it’s head-to-toe, they can also stand life-size beside the board.</p>
       <div class="cut" id="cut-prev">${a.couple ? '<img alt="Current cut-out" id="cut-img">' : '<span class="muted">No photo yet. The sample illustration is used.</span>'}</div>
       <input type="file" id="cut-file" accept="image/png,image/webp">
       <label class="checks"><label><input type="checkbox" id="cut-full"${a.coupleFull ? ' checked' : ''}>Head-to-toe photo: also stand them life-size beside the board</label></label>
@@ -209,6 +209,67 @@ async function rebuildScene(lang = B.invite.content.defaultLang || 'en', say = (
   say(`Uploading the scene (${(blob.size / 1e6).toFixed(1)} MB)…`);
   const scene = await api.uploadAsset(B.invite.id, 'scene.glb', blob);
   B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, scene } });
+}
+
+// ------------------------------------------------------------ per-event scenes
+// assets.eventScenes[eventId] = { backdrop, pano, poster, bride, groom, height, people: [...], scene }
+const SCENE_FILES = [
+  ['backdrop', 'Décor photo', 'Front-facing photo of the stage or décor, landscape (4:3). The bottom fifth (the floor) is cropped off.', 'image/jpeg,image/webp,image/png', 12e6],
+  ['pano', '360° photo', 'A 2:1 panorama of the venue. Guests get a pin for this ceremony in the middle of it.', 'image/jpeg,image/webp,image/png', 30e6],
+  ['bride', 'Bride, head to toe', 'Transparent PNG in this event’s outfit.', 'image/png,image/webp', 8e6],
+  ['groom', 'Groom, head to toe', 'Transparent PNG in this event’s outfit.', 'image/png,image/webp', 8e6],
+  ['poster', 'Board photo (optional)', 'Shown on the welcome board. Without one, the greeting poster is used.', 'image/jpeg,image/webp,image/png', 8e6]
+];
+function scenes() {
+  const all = structuredClone(B.invite.assets?.eventScenes || {});
+  if (!B.events.length) { $('#tab').innerHTML = '<p class="muted">Add the events first.</p>'; return; }
+  $('#tab').innerHTML = `<p class="muted" style="margin:0 0 12px">Give each ceremony its own AR scene and 360° view: the décor behind the couple, the venue in 360°, and the outfits they wear for it. Events without a scene use the default AR scene.</p>
+    <div style="display:grid;gap:14px">${B.events.map(e => {
+      const sc = all[e.id] || {};
+      return `<div class="ev-card" style="--c:${esc(e.color)}" data-sc="${esc(e.id)}">
+        <div class="spread"><b>${esc(tx(e.name))}</b><span class="chip ${sc.scene ? 'live' : ''}">${sc.scene ? 'AR scene built' : 'No scene yet'}</span></div>
+        <div class="grid3">${SCENE_FILES.map(([k, label, help, accept]) => `<label class="f"><span>${label}${sc[k] ? ' ✓' : ''}</span>
+          <input type="file" data-k="${k}" accept="${accept}"><small class="muted">${help}</small></label>`).join('')}
+          <label class="f"><span>Their height (metres)</span><input type="number" data-h step="0.01" min="1.2" max="2.1" value="${esc(sc.height || 1.7)}"><small class="muted">Both stand at this height, life-size.</small></label></div>
+        <div class="row"><button class="btn primary" data-build>Save and build AR scene</button>${sc.scene ? '<button class="btn small" data-view>Preview</button><button class="btn small ghost" data-clear style="color:var(--bad)">Remove scene</button>' : ''}<span class="muted" data-msg role="status"></span></div>
+        <div data-slot></div></div>`;
+    }).join('')}</div>`;
+  $$('[data-sc]').forEach(card => {
+    const id = card.dataset.sc, ev = B.events.find(e => e.id === id), say = t => { $('[data-msg]', card).textContent = t; };
+    $('[data-view]', card)?.addEventListener('click', () => showModel(all[id].scene, $('[data-slot]', card)));
+    $('[data-clear]', card)?.addEventListener('click', async () => {
+      if (!confirm('Remove this ceremony’s AR scene and 360° view?')) return;
+      delete all[id]; B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, eventScenes: all } }); scenes();
+    });
+    $('[data-build]', card).onclick = async () => {
+      const btn = $('[data-build]', card); btn.disabled = true;
+      try {
+        const sc = { ...(all[id] || {}) };
+        for (const [k, label, , , max] of SCENE_FILES) {
+          const f = $(`[data-k="${k}"]`, card).files[0]; if (!f) continue;
+          if (f.size > max) throw new Error(`${label} is over ${max / 1e6} MB.`);
+          say(`Uploading ${label.toLowerCase()}…`);
+          sc[k] = await api.uploadAsset(B.invite.id, `${id.slice(0, 8)}-${k}.${(f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')}`, f);
+        }
+        sc.height = Math.min(2.1, Math.max(1.2, +$('[data-h]', card).value || 1.7));
+        sc.people = [['bride', 'Bride'], ['groom', 'Groom']].filter(([k]) => sc[k]).map(([k, name]) => ({ img: sc[k], height: sc.height, name }));
+        if (!sc.backdrop && !sc.people.length) throw new Error('Add at least a décor photo or a cut-out.');
+        say('Building the scene…');
+        const { buildScene, signLines } = await import('./scene-builder.js');
+        const lang = B.invite.content.defaultLang || 'en';
+        const people = await Promise.all(sc.people.map(async p => ({ ...p, img: await api.resolveAsset(p.img) })));
+        const pic = sc.poster || B.invite.assets?.greeting?.poster || B.invite.assets?.hero;
+        const { glb } = await buildScene({ people, backdrop: sc.backdrop ? await api.resolveAsset(sc.backdrop) : null, portal: pic ? await api.resolveAsset(pic) : null,
+          sign: signLines(B.invite.content, lang, d => fmtDay(d, { en: 'en-IN', te: 'te-IN', hi: 'hi-IN' }[lang]), ev) });
+        const blob = await glb();
+        say(`Uploading the scene (${(blob.size / 1e6).toFixed(1)} MB)…`);
+        sc.scene = await api.uploadAsset(B.invite.id, `${id.slice(0, 8)}-scene.glb`, blob);
+        all[id] = sc;
+        B.invite = await api.saveInvite(B.invite.id, { assets: { ...B.invite.assets, eventScenes: all } });
+        toast('Scene saved'); scenes();
+      } catch (err) { console.error(err); say('Could not build: ' + err.message); btn.disabled = false; }
+    };
+  });
 }
 
 // ------------------------------------------------------------ greeting video + 360° venue
@@ -325,10 +386,10 @@ function posterFrame(video) {
   });
 }
 
-async function showModel(url) {
+async function showModel(url, slot = $('#mv-slot')) {
   await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer-module.min.js');
   const src = await api.resolveAsset(url);
-  $('#mv-slot').innerHTML = `<model-viewer src="${esc(src)}" camera-controls auto-rotate camera-orbit="0deg 82deg 5.6m" camera-target="0m 1.25m 0m" field-of-view="32deg" shadow-intensity="1" exposure="0.9" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"></model-viewer>`;
+  slot.innerHTML = `<model-viewer src="${esc(src)}" style="width:100%;height:420px" camera-controls auto-rotate camera-orbit="0deg 80deg 7.4m" camera-target="0.2m 1.1m 0m" field-of-view="32deg" shadow-intensity="1" exposure="0.9" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"></model-viewer>`;
 }
 
 function people() {

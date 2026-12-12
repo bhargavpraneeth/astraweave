@@ -6,12 +6,12 @@ const T = {
     dear: n => `Dear ${n},`, rsvpNow: 'RSVP', seeAr: 'See us in your room', enter3d: 'Walk the venue in 3D',
     eventsH: 'Your celebrations', evLead: n => `You're invited to ${n} ${n === 1 ? 'ceremony' : 'ceremonies'}.`,
     dress: 'Dress', map: 'Directions', cal: 'Add to calendar', privateTag: 'Family only — please don’t share this address',
-    arH: "We'll come to your home", arLead: n => `Point your phone at the floor and ${n} appear in your room, with their welcome board and a marigold garland backdrop, to invite you in person.`,
+    arH: "We'll come to your home", arLead: n => `Point your phone at the floor and ${n} stand life-size in your room and invite you in person. Pick a ceremony to see its décor and outfits.`,
     arLoading: 'Preparing the scene…', arS1: 'Tap “See us in your room”.', arS2: 'Allow the camera and slowly move your phone so it finds the floor.',
     arS3: 'Tap the floor where you want us to stand. Walk around, step close, take a photo.',
     arQr: 'On a computer? Scan this with your phone’s camera to open the invitation there.',
     arNo: 'AR isn’t available on this device. Scan the code with your phone, or drag the scene to look around.',
-    arLoad: 'Load the AR scene (0.8 MB)', arHot: 'You are invited',
+    arLoad: 'Load the AR scene (3 MB)', arHot: 'You are invited',
     venueH: 'Walk into the celebration', venueLead: 'Step into the courtyard at dusk. Tap a lantern to see each ceremony. With a VR headset, step right in.',
     w3dHint: 'Drag to look around · about 0.7 MB', enterVr: 'Enter VR', w3dFail: 'Your phone is showing the simple version. Everything you need is on this page.',
     w3dNoGl: '3D isn’t supported on this device. Everything you need is on this page.', w3dTap: 'Tap a lantern to see a ceremony',
@@ -36,12 +36,12 @@ const T = {
     dear: n => `ప్రియమైన ${n},`, rsvpNow: 'హాజరు తెలపండి', seeAr: 'మీ ఇంట్లో మమ్మల్ని చూడండి', enter3d: 'వేదికను 3Dలో చూడండి',
     eventsH: 'మీ వేడుకలు', evLead: n => `మీరు ${n} వేడుకలకు ఆహ్వానితులు.`,
     dress: 'దుస్తులు', map: 'దారి', cal: 'క్యాలెండర్‌లో చేర్చండి', privateTag: 'కుటుంబానికి మాత్రమే — ఈ చిరునామాను పంచుకోకండి',
-    arH: 'మేమే మీ ఇంటికి వస్తాం', arLead: n => `మీ ఫోన్‌ను నేల వైపు చూపండి — ${n} స్వాగత బోర్డు, బంతి పూల దండల నేపథ్యంతో మీ గదిలోకే వచ్చి మిమ్మల్ని స్వయంగా ఆహ్వానిస్తారు.`,
+    arH: 'మేమే మీ ఇంటికి వస్తాం', arLead: n => `మీ ఫోన్‌ను నేల వైపు చూపండి — ${n} నిలువెత్తుగా మీ గదిలోకే వచ్చి మిమ్మల్ని స్వయంగా ఆహ్వానిస్తారు. ఒక్కో వేడుకను ఎంచుకుని దాని అలంకరణ, దుస్తులు చూడండి.`,
     arLoading: 'దృశ్యం సిద్ధమవుతోంది…', arS1: '“మీ ఇంట్లో మమ్మల్ని చూడండి” నొక్కండి.', arS2: 'కెమెరాకు అనుమతి ఇచ్చి, నేల కనిపించే వరకు ఫోన్‌ను నెమ్మదిగా కదపండి.',
     arS3: 'మేము నిలబడాల్సిన చోట నేలపై నొక్కండి. చుట్టూ తిరగండి, దగ్గరగా రండి, ఫోటో తీసుకోండి.',
     arQr: 'కంప్యూటర్‌లో ఉన్నారా? ఈ కోడ్‌ను మీ ఫోన్ కెమెరాతో స్కాన్ చేయండి.',
     arNo: 'ఈ పరికరంలో AR అందుబాటులో లేదు. ఫోన్‌తో కోడ్‌ను స్కాన్ చేయండి.',
-    arLoad: 'AR దృశ్యాన్ని లోడ్ చేయండి (0.8 MB)', arHot: 'మీకు ఆహ్వానం',
+    arLoad: 'AR దృశ్యాన్ని లోడ్ చేయండి (3 MB)', arHot: 'మీకు ఆహ్వానం',
     venueH: 'వేడుకలోకి అడుగుపెట్టండి', venueLead: 'సాయంత్రపు ప్రాంగణంలోకి రండి. ప్రతి వేడుక వివరాల కోసం ఒక లాంతరును నొక్కండి. VR హెడ్‌సెట్ ఉంటే నేరుగా లోపలికి రండి.',
     w3dHint: 'చుట్టూ చూడటానికి లాగండి · సుమారు 0.7 MB', enterVr: 'VRలోకి ప్రవేశించండి', w3dFail: 'మీ ఫోన్‌లో సరళమైన వెర్షన్ చూపుతున్నాం. అన్ని వివరాలు ఈ పేజీలోనే ఉన్నాయి.',
     w3dNoGl: 'ఈ పరికరంలో 3D పనిచేయదు. అన్ని వివరాలు ఈ పేజీలోనే ఉన్నాయి.', w3dTap: 'వేడుక చూడటానికి లాంతరును నొక్కండి',
@@ -66,12 +66,12 @@ const T = {
     dear: n => `प्रिय ${n},`, rsvpNow: 'जवाब दें', seeAr: 'हमें अपने घर में देखें', enter3d: 'वेन्यू 3D में देखें',
     eventsH: 'आपके समारोह', evLead: n => `आप ${n} ${n === 1 ? 'समारोह' : 'समारोहों'} में आमंत्रित हैं।`,
     dress: 'पोशाक', map: 'रास्ता', cal: 'कैलेंडर में जोड़ें', privateTag: 'केवल परिवार के लिए — यह पता साझा न करें',
-    arH: 'हम आपके घर आएंगे', arLead: n => `फ़ोन को फ़र्श की ओर करें — ${n} अपने स्वागत बोर्ड और गेंदे की मालाओं के साथ आपके कमरे में आकर आपको आमंत्रित करेंगे।`,
+    arH: 'हम आपके घर आएंगे', arLead: n => `फ़ोन को फ़र्श की ओर करें — ${n} पूरे कद में आपके कमरे में आकर आपको आमंत्रित करेंगे। हर रस्म की सजावट और पोशाक देखने के लिए उसे चुनें।`,
     arLoading: 'दृश्य तैयार हो रहा है…', arS1: '“हमें अपने घर में देखें” दबाएं।', arS2: 'कैमरे की अनुमति दें और फ़ोन को धीरे-धीरे घुमाएं ताकि फ़र्श मिल जाए।',
     arS3: 'जहां हमें खड़ा करना है, फ़र्श पर टैप करें। चारों ओर घूमें, पास आएं, फ़ोटो लें।',
     arQr: 'कंप्यूटर पर हैं? इस कोड को फ़ोन के कैमरे से स्कैन करें।',
     arNo: 'इस डिवाइस पर AR उपलब्ध नहीं है। फ़ोन से कोड स्कैन करें।',
-    arLoad: 'AR दृश्य लोड करें (0.8 MB)', arHot: 'आप आमंत्रित हैं',
+    arLoad: 'AR दृश्य लोड करें (3 MB)', arHot: 'आप आमंत्रित हैं',
     venueH: 'उत्सव में कदम रखें', venueLead: 'शाम के आंगन में आइए। हर समारोह देखने के लिए एक लालटेन पर टैप करें। VR हेडसेट हो तो सीधे अंदर आएं।',
     w3dHint: 'चारों ओर देखने के लिए खींचें · लगभग 0.7 MB', enterVr: 'VR में जाएं', w3dFail: 'आपके फ़ोन पर सरल संस्करण दिख रहा है। सारी जानकारी इसी पेज पर है।',
     w3dNoGl: 'इस डिवाइस पर 3D नहीं चलता। सारी जानकारी इसी पेज पर है।', w3dTap: 'समारोह देखने के लिए लालटेन पर टैप करें',
@@ -95,6 +95,7 @@ const T = {
 };
 
 const $ = s => document.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -113,26 +114,49 @@ const fmtTime = s => asDate(s).toLocaleTimeString(L().locale, { hour: 'numeric',
 
 let ASSETS = {}, PREVIEW = false, sceneP = null;
 const own = u => u && !u.startsWith('assets/'); // uploaded files only; old demo paths aren't shipped
-// Sample invite: the demo host's cut-out, portrait and a 360° view of the courtyard
+// Sample invite: each ceremony has its own décor, 360° view and outfits (files ev-<key>-*.{jpg,webp} shipped with the app)
+const sampleScene = (k, who = ['mona', 'praneeth'], outfit = k) => ({
+  backdrop: `ev-${k}-backdrop.jpg`, pano: `ev-${k}-360.jpg`, poster: `ev-${k}-couple.jpg`,
+  people: who.map(n => ({ img: `ev-${outfit}-${n}.webp`, height: 1.72, name: n === 'mona' ? 'Mona' : 'Praneeth' }))
+});
 const SAMPLE = {
-  portal: 'demo-couple.webp', hero: 'demo-couple.webp',
-  // Real 360° photos from Poly Haven (CC0), standing in for the couple's own venue
-  panos: [
-    { url: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/symmetrical_garden.jpg', name: { en: 'Garden', te: 'తోట', hi: 'बगीचा' }, hotspots: [{ key: 'haldi', x: 0.44, y: 0.49 }, { key: 'mehendi', x: 0.56, y: 0.49 }] },
-    { url: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/old_hall.jpg', name: { en: 'Palace hall', te: 'ప్యాలెస్ హాల్', hi: 'पैलेस हॉल' }, hotspots: [{ key: 'sangeet', x: 0.43, y: 0.5 }, { key: 'wedding', x: 0.5, y: 0.47 }] },
-    { url: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ballroom.jpg', name: { en: 'Ballroom', te: 'బాల్‌రూమ్', hi: 'बॉलरूम' }, hotspots: [{ key: 'reception', x: 0.5, y: 0.48 }] }
-  ]
+  portal: 'ev-pelli-couple.jpg', hero: 'ev-pelli-couple.jpg',
+  // 15-second greeting (Telugu namaskaram, then English), streamed from the Higgsfield CDN
+  greeting: { url: 'https://d8j0ntlcm91z4.cloudfront.net/user_3JRwDg6gkw1K6jBK8d5uDdNXMfC/hf_20261212_163622_accf59f1-e6f4-4824-bdfc-8706cd345ea0.mp4', poster: 'ev-pelli-couple.jpg' },
+  scenes: {
+    pellikoduku: sampleScene('pellikoduku', ['praneeth']),
+    pellikuthuru: sampleScene('pellikuthuru', ['mona']),
+    mehendi: sampleScene('mehendi'),
+    pelli: sampleScene('pelli'),
+    vindhu: { ...sampleScene('vindhu', ['mona', 'praneeth'], 'pelli') },   // same day, same outfits as the Pelli
+    reception: sampleScene('reception'),
+    satyanarayana: sampleScene('vratham')
+  }
 };
-const greeting = () => ASSETS.greeting?.url ? ASSETS.greeting : null;
-// The AR scene: the uploaded GLB if the producer built one, otherwise built here in the browser.
-const sceneUrl = () => sceneP ||= (async () => {
-  const u = await api.resolveAsset(own(ASSETS.scene) ? ASSETS.scene : '');
-  if (u) return u;
+// The sample's events are matched to their scenes by the first word of the English name
+const evKey = e => (e?.name?.en || '').toLowerCase().split(/[\s(·&]/)[0];
+// Per-event scene: { backdrop, pano, poster, people: [{ img, height, name }], scene (prebuilt GLB) }
+const eventScene = e => (e && ASSETS.eventScenes?.[e.id]) || (e && D?.sample ? SAMPLE.scenes[evKey(e)] : null) || null;
+const greeting = () => ASSETS.greeting?.url ? ASSETS.greeting : (D?.sample ? SAMPLE.greeting : null);
+// The AR scene for an event (or the invite's general scene): the producer's GLB if there is one, otherwise built here.
+const sceneCache = {};
+const sceneUrl = (ev = null) => sceneCache[ev?.id || '_'] ||= (async () => {
+  const sc = eventScene(ev);
+  const pre = await api.resolveAsset(sc ? sc.scene || '' : (own(ASSETS.scene) ? ASSETS.scene : ''));
+  if (pre) return pre;
   const { buildScene, signLines } = await import('./scene-builder.js');
-  const couple = own(ASSETS.couple) && ASSETS.coupleFull ? await api.resolveAsset(ASSETS.couple) : null;
-  const g = greeting(), pic = g?.poster || ASSETS.hero || ASSETS.couple;
-  const portal = own(pic) ? await api.resolveAsset(pic) : (D.sample ? SAMPLE.portal : null);
-  const { glb } = await buildScene({ couple, portal: portal || null, sign: signLines(D, lang, d => fmtDay(d + 'T12:00')) });
+  let people = [], couple = null, backdrop = null, pic = null;
+  if (sc) {
+    people = await Promise.all((sc.people || []).map(async p => ({ ...p, img: await api.resolveAsset(p.img) })));
+    backdrop = sc.backdrop ? await api.resolveAsset(sc.backdrop) : null;
+    pic = sc.poster;
+  } else {
+    couple = own(ASSETS.couple) && ASSETS.coupleFull ? await api.resolveAsset(ASSETS.couple) : null;
+    if ((ASSETS.people || []).length) people = await Promise.all(ASSETS.people.map(async p => ({ ...p, img: await api.resolveAsset(p.img) })));
+  }
+  pic = pic || greeting()?.poster || ASSETS.hero || ASSETS.couple;
+  const portal = pic ? await api.resolveAsset(pic) : (D.sample ? SAMPLE.portal : null);
+  const { glb } = await buildScene({ people, couple, backdrop, portal: portal || null, sign: signLines(D, lang, d => fmtDay(d + 'T12:00'), sc ? ev : null) });
   return URL.createObjectURL(await glb());
 })();
 const DEMO_TOKENS = [['sharma-7f3k', 'Sharma family'], ['rao-q8m2', 'Rao garu & family'], ['verma-2x9p', 'Verma ji']];
@@ -144,9 +168,9 @@ function stop(title, body) {
 
 async function boot() {
   const q = new URLSearchParams(location.search);
-  const slug = q.get('i') || 'ananya-karthik';
+  const slug = (q.get('i') === 'ananya-karthik' ? 'mona-praneeth' : q.get('i')) || 'mona-praneeth'; // old demo links keep working
   let tok = q.get('h');
-  if (!tok && slug === 'ananya-karthik' && !q.has('preview')) tok = DEMO_TOKENS[0][0];
+  if (!tok && slug === 'mona-praneeth' && !q.has('preview')) tok = DEMO_TOKENS[0][0];
   let r;
   try { r = await api.getInvite(slug, tok); }
   catch (e) { console.error(e); stop('We couldn’t load this invitation', 'Please check your connection and refresh the page.'); return; }
@@ -175,7 +199,7 @@ async function boot() {
   setupAr();
   setupGreeting();
   setupPano();
-  if (c.sample) $('#credits').innerHTML = 'Photos: <a href="https://unsplash.com/photos/EEeGY0XgNSw" target="_blank" rel="noopener">Sangram Rakate / Unsplash</a> · 360° views: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>';
+  if (c.sample) $('#credits').textContent = 'Sample photos, video, temple backdrop and 360° view are AI-generated for this demo.';
   if (location.hash === '#ar') document.getElementById('ar').scrollIntoView();
 }
 
@@ -312,15 +336,18 @@ async function loadAr() {
   $('#mv-ph').textContent = L().arLoading;
   try { await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer-module.min.js'); }
   catch { $('#mv-ph').textContent = L().arNo; return; }
+  const list = events.filter(e => eventScene(e));
+  arEv = list.find(e => evKey(e) === 'pelli') || list[0] || null;
+  drawArEvents(list);
   const mv = document.createElement('model-viewer');
   Object.entries({
-    src: await sceneUrl(), alt: tx(D.hosts), ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-placement': 'floor', 'ar-scale': 'fixed',
-    'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '0deg 82deg 5.6m', 'camera-target': '0m 1.25m 0m', 'field-of-view': '32deg',
+    src: await sceneUrl(arEv), alt: tx(D.hosts), ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-placement': 'floor', 'ar-scale': 'fixed',
+    'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '0deg 80deg 7.4m', 'camera-target': '0.2m 1.1m 0m', 'field-of-view': '32deg',
     'shadow-intensity': '1', 'shadow-softness': '0.8', exposure: '0.9', 'environment-image': 'neutral', 'auto-rotate': '', 'auto-rotate-delay': '2500', 'rotation-per-second': '12deg',
     'interaction-prompt': 'none', 'xr-environment': ''
   }).forEach(([k, v]) => mv.setAttribute(k, v));
   mv.innerHTML = `<span slot="ar-button" hidden></span>
-    <div slot="hotspot-title" data-position="0 2.85 -0.45" data-normal="0 0 1" id="mv-hot" style="background:#4a0a17e6;color:#fff3dc;padding:6px 12px;border-radius:999px;font:600 14px var(--body);white-space:nowrap;pointer-events:none">${esc(L().arHot)}</div>
+    <div slot="hotspot-title" data-position="0 2.45 -0.5" data-normal="0 0 1" id="mv-hot" style="background:#4a0a17e6;color:#fff3dc;padding:6px 12px;border-radius:999px;font:600 14px var(--body);white-space:nowrap;pointer-events:none">${esc(arHot())}</div>
     <div slot="progress-bar"></div>`;
   const go = document.createElement('button');
   go.className = 'btn primary'; go.id = 'ar-go'; go.textContent = L().seeAr;
@@ -336,6 +363,24 @@ async function loadAr() {
   mv.addEventListener('error', () => { $('#mv-ph') && ($('#mv-ph').textContent = L().arNo); });
   mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('#ar-note').textContent = L().arNo; });
   $('#mv-box').append(mv, go);
+}
+
+// One AR scene per ceremony: tabs above the viewer switch the décor, outfits and board
+let arEv = null;
+const shortName = e => tx(e?.name || '').split(' · ')[0];
+const arHot = () => arEv ? shortName(arEv) : L().arHot;
+function drawArEvents(list = events.filter(e => eventScene(e))) {
+  const box = $('#ar-evs'); if (!box) return;
+  box.hidden = list.length < 2;
+  box.innerHTML = list.map(e => `<button type="button" class="evtab" data-ev="${esc(e.id)}" aria-pressed="${arEv && arEv.id === e.id}" style="--c:${esc(e.color || '#b8893a')}">${esc(shortName(e))}</button>`).join('');
+  $$('[data-ev]', box).forEach(b => b.onclick = () => switchArEvent(events.find(e => e.id === b.dataset.ev)));
+}
+async function switchArEvent(e) {
+  const mv = $('#mv-box model-viewer'); if (!mv || !e || arEv?.id === e.id) return;
+  arEv = e; drawArEvents(); stopPortalAudio();
+  const hot = $('#mv-hot'); if (hot) hot.textContent = arHot();
+  $('#mv-box').classList.add('busy');
+  try { mv.src = await sceneUrl(e); } finally { $('#mv-box').classList.remove('busy'); }
 }
 
 // ---------------- Greeting video ----------------
@@ -387,10 +432,13 @@ function stopPortalAudio() { if (portalAudio) { portalAudio.pause(); portalAudio
 
 // ---------------- 360° venue ----------------
 function panoScenes() {
-  const list = (ASSETS.panos && ASSETS.panos.length) ? ASSETS.panos : (D.sample ? SAMPLE.panos : []);
   const mine = new Set(events.map(e => e.id));
-  const byKey = k => events.find(e => (e.name.en || '').toLowerCase().startsWith(k));
-  return list.map(s => ({ ...s, hotspots: (s.hotspots || []).map(h => ({ ...h, event: h.key ? byKey(h.key)?.id : h.event })).filter(h => mine.has(h.event)) }));
+  // One 360° view per ceremony the household is invited to, with a pin for that ceremony
+  const perEvent = events.map(e => ({ e, sc: eventScene(e) })).filter(x => x.sc?.pano)
+    .map(({ e, sc }) => ({ url: sc.pano, name: e.name, hotspots: [{ event: e.id, x: sc.pinX ?? 0.5, y: sc.pinY ?? 0.56 }] }));
+  // Plus any extra 360° photos the producer uploaded, with pins placed by hand
+  const extra = (ASSETS.panos || []).map(s => ({ ...s, hotspots: (s.hotspots || []).filter(h => mine.has(h.event)) }));
+  return perEvent.concat(extra);
 }
 function setupPano() {
   const scenes = panoScenes();
@@ -403,7 +451,7 @@ function setupPano() {
       pano = await mountPano(host, {
         scenes: resolved, L,
         label: h => tx(events.find(e => e.id === h.event)?.name || '').split(' · ')[0],
-        sceneName: s => tx(s.name),
+        sceneName: s => tx(s.name).split(' · ')[0],
         onHotspot: id => showPanoEvent(events.find(e => e.id === id))
       });
     } catch (e) { console.error(e); host.innerHTML = `<div class="cover"><span>${esc(L().w3dNoGl)}</span></div>`; }
@@ -419,6 +467,6 @@ function showPanoEvent(e) {
   if (box.parentElement !== $('#pano-host')) $('#pano-host').appendChild(box);
   box.hidden = false; box.querySelector('.x').onclick = () => { box.hidden = true; };
 }
-window.addEventListener('aw-lang', () => { if (pano) pano.refresh(); const b = $('#g-play'); if (b) b.textContent = '▶ ' + L().playMsg; });
+window.addEventListener('aw-lang', () => { drawArEvents(); const hot = $('#mv-hot'); if (hot) hot.textContent = arHot(); if (pano) pano.refresh(); const b = $('#g-play'); if (b) b.textContent = '▶ ' + L().playMsg; });
 
 boot();

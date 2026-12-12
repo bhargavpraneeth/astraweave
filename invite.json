@@ -1,11 +1,11 @@
 {
   "_note": "Sample invite. A producer edits this file to build a couple's invite. Telugu and Hindi text needs native-speaker review before going live.",
-  "id": "ananya-karthik-2027",
+  "id": "mona-praneeth-2027",
   "sample": true,
   "hosts": {
-    "en": "Praneeth & Mona",
-    "te": "ప్రణీత్ & మోనా",
-    "hi": "प्रणीत और मोना"
+    "en": "Mona & Praneeth",
+    "te": "మోనా & ప్రణీత్",
+    "hi": "मोना और प्रणीत"
   },
   "blessing": {
     "en": "With the blessings of our families",
@@ -34,21 +34,44 @@
     "phone": "+91 55555 01234"
   },
   "travel": {
-    "en": "Rajiv Gandhi International Airport is about 45 minutes from Sarovar Gardens. Rooms are held for guests at the garden's lodge until 5 February; quote 'Praneeth & Mona'.",
-    "te": "రాజీవ్ గాంధీ అంతర్జాతీయ విమానాశ్రయం నుండి సరోవర్ గార్డెన్స్ సుమారు 45 నిమిషాలు. ఫిబ్రవరి 5 వరకు అతిథుల కోసం గదులు కేటాయించబడ్డాయి; 'ప్రణీత్ & మోనా' అని చెప్పండి.",
-    "hi": "राजीव गांधी अंतरराष्ट्रीय हवाई अड्डे से सरोवर गार्डन्स लगभग 45 मिनट है। 5 फ़रवरी तक मेहमानों के लिए कमरे आरक्षित हैं; 'प्रणीत और मोना' बताएं।"
+    "en": "Rajiv Gandhi International Airport is about 30 minutes from Kokapet. Rooms are held for guests nearby until 5 February; quote 'Mona & Praneeth'.",
+    "te": "రాజీవ్ గాంధీ అంతర్జాతీయ విమానాశ్రయం నుండి కోకాపేటలోని ఆలయం సుమారు 30 నిమిషాలు. ఫిబ్రవరి 5 వరకు అతిథుల కోసం దగ్గరలో గదులు కేటాయించబడ్డాయి; 'మోనా & ప్రణీత్' అని చెప్పండి.",
+    "hi": "राजीव गांधी अंतरराष्ट्रीय हवाई अड्डे से कोकापेट का मंदिर लगभग 30 मिनट है। 5 फ़रवरी तक पास में मेहमानों के लिए कमरे आरक्षित हैं; 'मोना और प्रणीत' बताएं।"
   },
   "events": [
     {
-      "id": "haldi",
+      "id": "pellikoduku",
       "private": true,
       "name": {
-        "en": "Haldi",
-        "te": "పసుపు వేడుక",
-        "hi": "हल्दी"
+        "en": "Pellikoduku (Haldi & Nalugu)",
+        "te": "పెళ్లికొడుకు (పసుపు & నలుగు)",
+        "hi": "पेल्लिकोडुकु (हल्दी और नलुगु)"
       },
-      "start": "2027-02-18T09:00",
-      "end": "2027-02-18T12:00",
+      "start": "2027-02-18T08:00",
+      "end": "2027-02-18T10:30",
+      "venue": {
+        "en": "Groom's family home, Kondapur",
+        "te": "వరుడి ఇంటి వద్ద, కొండాపూర్",
+        "hi": "दूल्हे का घर, कोंडापुर"
+      },
+      "address": "Kondapur, Hyderabad",
+      "dress": {
+        "en": "Yellow; clothes you don’t mind staining",
+        "te": "పసుపు రంగు; మరకలు పడినా పర్వాలేని దుస్తులు",
+        "hi": "पीला; ऐसे कपड़े जिन पर दाग लग सकें"
+      },
+      "color": "#e8a400"
+    },
+    {
+      "id": "pellikuthuru",
+      "private": true,
+      "name": {
+        "en": "Pellikuthuru (Haldi & Nalugu)",
+        "te": "పెళ్లికూతురు (పసుపు & నలుగు)",
+        "hi": "पेल्लिकूतुरु (हल्दी और नलुगु)"
+      },
+      "start": "2027-02-18T11:00",
+      "end": "2027-02-18T13:30",
       "venue": {
         "en": "Bride's family home, Jubilee Hills",
         "te": "వధువు ఇంటి వద్ద, జూబ్లీ హిల్స్",
@@ -56,99 +79,126 @@
       },
       "address": "Road No. 10, Jubilee Hills, Hyderabad",
       "dress": {
-        "en": "Yellow, and clothes you don't mind staining",
-        "te": "పసుపు రంగు; మరకలు పడినా పర్వాలేని దుస్తులు",
-        "hi": "पीला रंग, ऐसे कपड़े जिन पर दाग लग सकें"
+        "en": "Yellow and green; clothes you don’t mind staining",
+        "te": "పసుపు, ఆకుపచ్చ; మరకలు పడినా పర్వాలేని దుస్తులు",
+        "hi": "पीला और हरा; ऐसे कपड़े जिन पर दाग लग सकें"
       },
-      "color": "#f2b705"
+      "color": "#c99a06"
     },
     {
       "id": "mehendi",
+      "private": false,
       "name": {
-        "en": "Mehendi",
-        "te": "మెహందీ",
-        "hi": "मेहंदी"
+        "en": "Mehendi & Sangeet",
+        "te": "మెహందీ & సంగీత్",
+        "hi": "मेहंदी और संगीत"
       },
-      "start": "2027-02-18T16:00",
-      "end": "2027-02-18T20:00",
-      "venue": {
-        "en": "Lotus Pavilion, Sarovar Gardens",
-        "te": "లోటస్ పెవిలియన్, సరోవర్ గార్డెన్స్",
-        "hi": "लोटस पवेलियन, सरोवर गार्डन्स"
-      },
-      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
-      "dress": {
-        "en": "Greens and pastels",
-        "te": "ఆకుపచ్చ, లేత రంగులు",
-        "hi": "हरा और हल्के रंग"
-      },
-      "color": "#3f8f3a"
-    },
-    {
-      "id": "sangeet",
-      "name": {
-        "en": "Sangeet",
-        "te": "సంగీత్",
-        "hi": "संगीत"
-      },
-      "start": "2027-02-19T19:00",
+      "start": "2027-02-19T17:00",
       "end": "2027-02-19T23:00",
       "venue": {
-        "en": "The Courtyard, Sarovar Gardens",
-        "te": "ది కోర్ట్‌యార్డ్, సరోవర్ గార్డెన్స్",
-        "hi": "द कोर्टयार्ड, सरोवर गार्डन्स"
+        "en": "Garden lawn, Sarovar Gardens, Gachibowli",
+        "te": "గార్డెన్ లాన్, సరోవర్ గార్డెన్స్, గచ్చిబౌలి",
+        "hi": "गार्डन लॉन, सरोवर गार्डन्स, गचीबौली"
       },
       "address": "Sarovar Gardens, Gachibowli, Hyderabad",
       "dress": {
-        "en": "Indo-western, dressed to dance",
-        "te": "ఇండో-వెస్టర్న్, డ్యాన్స్‌కు తగిన దుస్తులు",
-        "hi": "इंडो-वेस्टर्न, नाचने लायक"
+        "en": "Bright colours, dressed to dance",
+        "te": "రంగురంగుల దుస్తులు, డ్యాన్స్‌కు తగినవి",
+        "hi": "चटख रंग, नाचने लायक"
       },
       "color": "#c2185b"
     },
     {
-      "id": "wedding",
+      "id": "pelli",
+      "private": false,
       "name": {
-        "en": "Wedding · Muhurtham 10:24 am",
-        "te": "వివాహం · ముహూర్తం ఉ. 10:24",
-        "hi": "विवाह · मुहूर्त सुबह 10:24"
+        "en": "Pelli · Muhurtham 10:24 am",
+        "te": "పెళ్లి · ముహూర్తం ఉ. 10:24",
+        "hi": "पेल्ली · मुहूर्त सुबह 10:24"
       },
-      "start": "2027-02-20T09:00",
-      "end": "2027-02-20T13:00",
+      "start": "2027-02-20T08:30",
+      "end": "2027-02-20T12:30",
       "venue": {
-        "en": "Main Lawn, Sarovar Gardens",
-        "te": "మెయిన్ లాన్, సరోవర్ గార్డెన్స్",
-        "hi": "मेन लॉन, सरोवर गार्डन्स"
+        "en": "Sri Venkateswara Swamy Temple, Kokapet: Jeelakarra Bellam, Mangalya Dharanam and Talambralu",
+        "te": "శ్రీ వేంకటేశ్వర స్వామి ఆలయం, కోకాపేట: జీలకర్ర బెల్లం, మాంగల్య ధారణ, తలంబ్రాలు",
+        "hi": "श्री वेंकटेश्वर स्वामी मंदिर, कोकापेट: जीलकर्रा बेल्लम, मांगल्य धारणम, तलम्ब्रालु"
       },
-      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
+      "address": "Temple Road, Kokapet, Hyderabad",
+      "dress": {
+        "en": "Silk and gold: pattu sarees, pancha and kanduva",
+        "te": "పట్టు, బంగారు: పట్టు చీరలు, పంచె కండువా",
+        "hi": "रेशम और सुनहरा: पट्टू साड़ी, पंचा और कंडुवा"
+      },
+      "color": "#9c1b2e"
+    },
+    {
+      "id": "vindhu",
+      "private": false,
+      "name": {
+        "en": "Vindhu Bhojanam",
+        "te": "విందు భోజనం",
+        "hi": "विंदु भोजनम (विवाह भोज)"
+      },
+      "start": "2027-02-20T12:30",
+      "end": "2027-02-20T15:00",
+      "venue": {
+        "en": "Temple dining hall, Kokapet: lunch on banana leaf",
+        "te": "ఆలయ భోజనశాల, కోకాపేట: అరిటాకు భోజనం",
+        "hi": "मंदिर भोजनशाला, कोकापेट: केले के पत्ते पर भोजन"
+      },
+      "address": "Temple Road, Kokapet, Hyderabad",
       "dress": {
         "en": "Traditional",
-        "te": "సంప్రదాయ దుస్తులు",
-        "hi": "पारंपरिक पोशाक"
+        "te": "సాంప్రదాయ దుస్తులు",
+        "hi": "पारंपरिक"
       },
-      "color": "#b3121f"
+      "color": "#2f7a3a"
     },
     {
       "id": "reception",
+      "private": false,
       "name": {
         "en": "Reception",
         "te": "రిసెప్షన్",
         "hi": "रिसेप्शन"
       },
-      "start": "2027-02-21T19:30",
-      "end": "2027-02-21T23:00",
+      "start": "2027-02-20T19:00",
+      "end": "2027-02-20T22:30",
       "venue": {
-        "en": "Grand Ballroom, Sarovar Gardens",
-        "te": "గ్రాండ్ బాల్‌రూమ్, సరోవర్ గార్డెన్స్",
-        "hi": "ग्रैंड बॉलरूम, सरोवर गार्डन्स"
+        "en": "Lakeside Lawns, Kokapet (outdoors, after sunset)",
+        "te": "లేక్‌సైడ్ లాన్స్, కోకాపేట (బయట, సూర్యాస్తమయం తర్వాత)",
+        "hi": "लेकसाइड लॉन्स, कोकापेट (खुले में, सूर्यास्त के बाद)"
       },
-      "address": "Sarovar Gardens, Gachibowli, Hyderabad",
+      "address": "Lakeside Lawns, Kokapet, Hyderabad",
       "dress": {
-        "en": "Formal",
-        "te": "ఫార్మల్",
-        "hi": "फ़ॉर्मल"
+        "en": "Evening formal; a light shawl for the breeze",
+        "te": "సాయంత్రం ఫార్మల్; చల్లగాలికి శాలువా",
+        "hi": "शाम का फ़ॉर्मल; हवा के लिए हल्की शॉल"
       },
-      "color": "#7a1530"
+      "color": "#5a2a82"
+    },
+    {
+      "id": "vratham",
+      "private": true,
+      "name": {
+        "en": "Satyanarayana Swamy Vratam",
+        "te": "శ్రీ సత్యనారాయణ స్వామి వ్రతం",
+        "hi": "श्री सत्यनारायण स्वामी व्रतम"
+      },
+      "start": "2027-02-21T10:00",
+      "end": "2027-02-21T13:00",
+      "venue": {
+        "en": "Groom's family home, Kondapur (close family)",
+        "te": "వరుడి ఇంటి వద్ద, కొండాపూర్ (దగ్గరి బంధువులు)",
+        "hi": "दूल्हे का घर, कोंडापुर (करीबी परिवार)"
+      },
+      "address": "Kondapur, Hyderabad",
+      "dress": {
+        "en": "Traditional",
+        "te": "సాంప్రదాయ దుస్తులు",
+        "hi": "पारंपरिक"
+      },
+      "color": "#e07a10"
     }
   ],
   "households": [
@@ -163,11 +213,13 @@
       "allowed": 4,
       "lang": "en",
       "events": [
-        "haldi",
+        "pellikoduku",
+        "pellikuthuru",
         "mehendi",
-        "sangeet",
-        "wedding",
-        "reception"
+        "pelli",
+        "vindhu",
+        "reception",
+        "vratham"
       ]
     },
     {
@@ -181,9 +233,12 @@
       "allowed": 3,
       "lang": "en",
       "events": [
-        "sangeet",
-        "wedding",
-        "reception"
+        "pellikoduku",
+        "mehendi",
+        "pelli",
+        "vindhu",
+        "reception",
+        "vratham"
       ]
     },
     {

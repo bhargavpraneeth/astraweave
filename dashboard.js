@@ -151,14 +151,14 @@ function editHousehold(h) {
 function importDialog() {
   const d = $('#imp-dlg');
   d.innerHTML = `<form method="dialog" id="imp-form"><h2>Import households</h2>
-    <p class="muted" style="margin:0">A CSV with a header row: <b>name, side, max guests, language, phone, events</b>. Side is bride, groom or both. Language is en, te or hi. Events is <i>all</i>, or event names separated by semicolons, for example <i>Sangeet; Reception</i>.</p>
+    <p class="muted" style="margin:0">A CSV with a header row: <b>name, side, max guests, language, phone, events</b>. Side is bride, groom or both. Language is en, te or hi. Events is <i>all</i>, or event names separated by semicolons, for example <i>Pelli; Reception</i>.</p>
     <input type="file" id="imp-file" accept=".csv,text/csv">
     <div id="imp-prev" class="muted"></div>
     <div class="spread"><button type="button" class="btn small ghost" id="imp-sample">Download a sample</button><div class="row"><button type="button" class="btn" id="imp-cancel">Cancel</button><button class="btn primary" id="imp-go" disabled>Import</button></div></div></form>`;
   d.showModal();
   let rows = [];
   $('#imp-cancel').onclick = () => d.close();
-  $('#imp-sample').onclick = () => download('households-sample.csv', 'name,side,max guests,language,phone,events\nSharma family,bride,4,en,+91 90000 00001,all\nRao garu & family,groom,3,te,,Sangeet; Wedding; Reception\n');
+  $('#imp-sample').onclick = () => download('households-sample.csv', 'name,side,max guests,language,phone,events\nSharma family,bride,4,en,+91 90000 00001,all\nRao garu & family,groom,3,te,,Pelli; Vindhu Bhojanam; Reception\n');
   $('#imp-file').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     const data = parseCsv(await f.text()); const head = data.shift().map(x => x.trim().toLowerCase());
@@ -168,7 +168,7 @@ function importDialog() {
     rows = data.map((r, i) => {
       const evs = (r[ce] || 'all').trim().toLowerCase();
       const ids = evs === 'all' ? B.events.filter(e => !e.private).map(e => e.id)
-        : evs.split(/[;|]/).map(x => x.trim()).filter(Boolean).map(n => B.events.find(e => Object.values(e.name).some(v => v.toLowerCase().startsWith(n)))?.id).filter(Boolean);
+        : evs.split(/[;|]/).map(x => x.trim()).filter(Boolean).map(n => (B.events.find(e => Object.values(e.name).some(v => { v = v.toLowerCase(); return v === n || v.split(/[\s(·]/)[0] === n; })) || B.events.find(e => Object.values(e.name).some(v => v.toLowerCase().startsWith(n))))?.id).filter(Boolean);
       const lang = (r[cl] || 'en').trim().toLowerCase().slice(0, 2);
       const row = { invite_id: B.invite.id, name: (r[cn] || '').trim(), side: side || (SIDES.includes((r[cs] || '').trim().toLowerCase()) ? r[cs].trim().toLowerCase() : 'bride'),
         allowed: Math.max(1, Math.min(50, parseInt(r[ca], 10) || 2)), lang: LANGS[lang] ? lang : 'en', phone: (r[cp] || '').trim(), events: ids };

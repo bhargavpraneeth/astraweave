@@ -26,7 +26,7 @@ Setup takes about 15 minutes and both services have free plans.
 1. Sign up at https://supabase.com and create a new project. Choose the **Mumbai** region so it's fast in India. Save the database password somewhere safe.
 2. Open **SQL Editor → New query**.
    - Paste the whole of `supabase/schema.sql` and click **Run**.
-   - Do the same with `supabase/seed.sql`. This adds the Praneeth & Mona demo invitation.
+   - Do the same with `supabase/seed.sql`. This adds the Mona & Praneeth demo invitation.
 3. Run one more query to make yourself a producer and the host of the demo. Replace both emails with yours:
    ```sql
    insert into public.admins (email) values ('you@example.com');
@@ -55,7 +55,7 @@ The anon key is safe to publish. The database's row-level security decides what 
 ### 3. Put it online
 
 1. Go to https://app.netlify.com/drop and drag the whole `astraweave` folder onto the page.
-2. Netlify gives you an HTTPS address such as `https://astraweave-xyz.netlify.app`.
+2. Netlify gives you an HTTPS address such as `https://astraweaveinvitations.netlify.app`.
 3. Create a free Netlify account so the site isn't deleted after an hour. You can also rename the site in **Site settings**.
 4. To update the site later, open **Deploys** in Netlify and drag the folder in again.
 
@@ -97,15 +97,20 @@ Links opened from inside WhatsApp may open in WhatsApp's own browser. If AR does
 
 ## Making a good AR couple
 
-- **Photo:** one full-length photo of the couple standing together and facing the camera, feet visible, on a plain background.
-- **Cut-out:** remove the background with any background-removal tool and save it as a PNG with transparency. About 1000 × 1600 px is enough.
-- **Build:** upload it in **Studio → Couple & AR** and click **Build AR scene**. This builds the arch, rangoli, diyas and a sign in the chosen language around the couple. The same scene is used for AR and for the 3D venue.
+Each ceremony can have its own scene. Guests pick the ceremony with the tabs above the AR viewer, and each one has its own 360° view.
+
+- **Décor photo:** a front-facing photo of the stage or décor, landscape (4:3). The bottom fifth, usually the floor, is cropped off.
+- **360° photo:** a 2:1 panorama of the venue, from a 360° camera or a phone panorama app.
+- **Bride and groom:** one head-to-toe photo of each in that ceremony's outfit, facing the camera with feet visible, background removed (transparent PNG, about 800 × 1400 px). Both are shown at the height you enter, life-size.
+- **Build:** upload them in **Studio → Event scenes** and click **Save and build AR scene**. Ceremonies without their own scene use **Studio → Default AR**.
+
+The demo invitation has seven Telugu ceremonies, each with its own décor, 360° view and outfits: Pellikoduku, Pellikuthuru, Mehendi & Sangeet, Pelli (at the temple), Vindhu Bhojanam, the Reception (outdoors after sunset) and the Satyanarayana Swamy Vratam (at home). These are the files named `ev-<ceremony>-*`.
 
 ## What's not built yet
 
 - **Payments.** For now, send a Razorpay payment link by hand before starting production.
 - **WhatsApp reminders from a business number.** The guest opt-in is recorded, but nothing is sent yet. Invitations go out from the family's own WhatsApp.
-- **Post-wedding photo gallery** and **real 360° venue tours** (the Venue package).
+- **Post-wedding photo gallery.**
 - **Email limits.** Supabase's built-in email allows only a few sign-in emails per hour. Before real use, add your own email provider in **Supabase → Project Settings → Authentication → SMTP**. Resend and Brevo have free tiers.
 - **Translations.** The Telugu and Hindi interface text is a first draft. Have a native speaker review it.
 
@@ -113,14 +118,14 @@ Links opened from inside WhatsApp may open in WhatsApp's own browser. If AR does
 
 ```
 index.html, invite.html, dashboard.html, studio.html   pages
-invite.js, world.js, dashboard.js, studio.js           page logic (no build step)
+invite.js, dashboard.js, studio.js, pano.js            page logic (no build step)
 api.js              data layer: Supabase, or demo mode in the browser
 scene-builder.js    builds the AR/3D scene (GLB) in the browser
 ui.js, app.css      shared UI
 fonts.css           web fonts (Noto Sans, Noto Sans Telugu, Rozha One, Ramaraja)
 config.js           your Supabase URL and publishable (anon) key
-supabase/           schema.sql (tables, security, guest functions), seed.sql (demo); not used by the website
-couple.svg          sample couple illustration
+schema.sql, seed.sql, update-5.sql   database setup, demo data, and the update for an existing database; not used by the website
+ev-<ceremony>-*     demo décor, 360° views, outfits and board photos for each ceremony
 invite.json         demo-mode data
 ```
 

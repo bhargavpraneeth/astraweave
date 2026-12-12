@@ -61,6 +61,7 @@ export async function mountPano(host, o) {
       `<div class="pano-tools">${motion ? `<button type="button" class="btn small" id="pano-gyro">${gyro ? tr('panoStill', 'Stop moving') : tr('panoMove', 'Move your phone')}</button>` : ''}` +
       `${!o.edit ? `<button type="button" class="btn small" id="pano-fs">${tr('panoFull', 'Full screen')}</button>` : ''}${vr ? `<button type="button" class="btn small" id="pano-vr">${tr('enterVr', 'Enter VR')}</button>` : ''}</div>`;
     ui.querySelectorAll('[data-s]').forEach(b => b.onclick = () => show(+b.dataset.s));
+    ui.querySelector('[data-s].on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     const g = ui.querySelector('#pano-gyro'); if (g) g.onclick = toggleGyro;
     const f = ui.querySelector('#pano-fs'); if (f) f.onclick = () => { const r = host.requestFullscreen || host.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else r?.call(host)?.catch?.(() => {}); };
     const v = ui.querySelector('#pano-vr'); if (v) v.onclick = enterVr;
