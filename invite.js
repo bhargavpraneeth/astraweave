@@ -27,6 +27,7 @@ const T = {
     infoH: 'Getting there', travelH: 'Travel & stay', contactH: 'Questions?', call: 'Call',
     panoH: 'See the venue in 360°', panoLead: 'Stand in the middle of the venue and look around. Tap a pin to see that ceremony.', panoGo: 'Look around the venue',
     panoMove: 'Move your phone', panoStill: 'Stop moving', panoFull: 'Full screen', panoHint: 'Drag to look around · pinch to zoom',
+    panoSound: 'Hear our message', panoMute: 'Mute', vidSound: 'Play with sound', vidMute: 'Mute',
     calling: n => `${n} ${/&|and|और/.test(n) ? 'are' : 'is'} calling you`, answer: 'Answer', later: 'Later', playMsg: 'Play our message',
     msgDone: 'Now see us in your room', placeNow: 'Place us in your room', close: 'Close',
     sampleNote: 'Sample invite. The places and phone number are made up.', noLink: 'This invitation link isn’t active. Please ask the family for your invitation.',
@@ -57,6 +58,7 @@ const T = {
     infoH: 'చేరుకోవడం', travelH: 'ప్రయాణం & బస', contactH: 'సందేహాలు?', call: 'ఫోన్',
     panoH: 'వేదికను 360°లో చూడండి', panoLead: 'వేదిక మధ్యలో నిలబడి చుట్టూ చూడండి. వేడుక వివరాల కోసం పిన్‌ను నొక్కండి.', panoGo: 'వేదిక చుట్టూ చూడండి',
     panoMove: 'ఫోన్‌ను కదపండి', panoStill: 'ఆపండి', panoFull: 'పూర్తి స్క్రీన్', panoHint: 'చుట్టూ చూడటానికి లాగండి · జూమ్ కోసం పించ్ చేయండి',
+    panoSound: 'మా సందేశం వినండి', panoMute: 'మ్యూట్', vidSound: 'శబ్దంతో చూడండి', vidMute: 'మ్యూట్',
     calling: n => `${n} మీకు కాల్ చేస్తున్నారు`, answer: 'ఎత్తండి', later: 'తర్వాత', playMsg: 'మా సందేశం చూడండి',
     msgDone: 'ఇప్పుడు మీ ఇంట్లో మమ్మల్ని చూడండి', placeNow: 'మీ గదిలో మమ్మల్ని నిలబెట్టండి', close: 'మూసివేయండి',
     sampleNote: 'నమూనా ఆహ్వానం. ప్రదేశాలు, ఫోన్ నంబర్ కల్పితం.', noLink: 'ఈ ఆహ్వాన లింక్ పనిచేయడం లేదు. దయచేసి కుటుంబాన్ని అడగండి.',
@@ -87,6 +89,7 @@ const T = {
     infoH: 'कैसे पहुंचें', travelH: 'यात्रा और ठहरना', contactH: 'कोई सवाल?', call: 'कॉल',
     panoH: 'वेन्यू 360° में देखें', panoLead: 'वेन्यू के बीच में खड़े होकर चारों ओर देखें। समारोह देखने के लिए पिन पर टैप करें।', panoGo: 'वेन्यू में चारों ओर देखें',
     panoMove: 'फ़ोन घुमाएं', panoStill: 'रोकें', panoFull: 'फ़ुल स्क्रीन', panoHint: 'चारों ओर देखने के लिए खींचें · ज़ूम के लिए पिंच करें',
+    panoSound: 'हमारा संदेश सुनें', panoMute: 'म्यूट', vidSound: 'आवाज़ के साथ चलाएं', vidMute: 'म्यूट',
     calling: n => `${n} आपको कॉल कर रहे हैं`, answer: 'उठाएं', later: 'बाद में', playMsg: 'हमारा संदेश देखें',
     msgDone: 'अब हमें अपने घर में देखें', placeNow: 'हमें अपने कमरे में खड़ा करें', close: 'बंद करें',
     sampleNote: 'नमूना निमंत्रण। जगहें और फ़ोन नंबर काल्पनिक हैं।', noLink: 'यह निमंत्रण लिंक सक्रिय नहीं है। कृपया परिवार से पूछें।',
@@ -132,6 +135,13 @@ const SAMPLE = {
     reception: sampleScene('reception'),
     satyanarayana: sampleScene('vratham')
   }
+};
+// A line-art icon for each ceremony, from its English name
+const evIcon = e => {
+  const n = (e?.name?.en || '').toLowerCase();
+  return /haldi|nalugu|pellikoduku|pellikuthuru|pasupu/.test(n) ? 'i-haldi' : /mehendi|mehndi|sangeet/.test(n) ? 'i-mehendi'
+    : /vindhu|bhojan|feast|lunch|dinner/.test(n) ? 'i-vindhu' : /reception/.test(n) ? 'i-reception'
+    : /vrat|pooja|puja|satyanarayana/.test(n) ? 'i-vratham' : /pelli|wedding|muhurt|kalyan|vivah/.test(n) ? 'i-pelli' : 'bloom';
 };
 // The sample's events are matched to their scenes by the first word of the English name
 const evKey = e => (e?.name?.en || '').toLowerCase().split(/[\s(·&]/)[0];
@@ -186,12 +196,12 @@ async function boot() {
   events = r.events;
   ASSETS = r.invite.assets || {};
   const hero = own(ASSETS.hero || ASSETS.couple) ? await api.resolveAsset(ASSETS.hero || ASSETS.couple) : (c.sample ? SAMPLE.hero : '');
-  if (hero) $('#hero-img').src = hero; else $('#hero .arch').remove();
+  if (hero) $('#hero-img').src = hero; else $('#hero .archwrap').remove();
   serverRsvp = r.rsvp;
   if (c.sample) {
     $('#demo-links').innerHTML = DEMO_TOKENS.map(([t, n]) => `<a href="?i=${encodeURIComponent(slug)}&h=${t}"${H.token === t ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join(' ');
   } else $('#demo').remove();
-  if (PREVIEW) document.getElementById('top').insertAdjacentHTML('afterend', '<p id="pv" style="margin:0;background:#f39a0b;color:#2b1205;text-align:center;padding:8px 16px;font-weight:600">Preview: showing every event. RSVP is switched off.</p>');
+  if (PREVIEW) document.getElementById('top').insertAdjacentHTML('afterend', '<p id="pv" style="margin:0;background:#f6e8e4;color:#6d3f43;text-align:center;padding:8px 16px;font-weight:500">Preview: showing every event. RSVP is switched off.</p>');
   lang = store.get('aw-lang-' + slug) || H.lang || c.defaultLang || 'en';
   document.querySelectorAll('#langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; store.set('aw-lang-' + slug, lang); render(); window.dispatchEvent(new Event('aw-lang')); });
   setupRsvp();
@@ -220,6 +230,7 @@ function render() {
   $('#ev-lead').textContent = l.evLead(events.length);
   $('#ev-list').innerHTML = events.map(e => `
     <article class="ev" style="--c:${esc(e.color)}">
+      <svg class="ic" aria-hidden="true"><use href="art.svg#${evIcon(e)}"/></svg>
       <h3>${esc(tx(e.name))}</h3>
       <div class="d">${esc(fmtDay(e.start))}<br>${esc(fmtTime(e.start))} – ${esc(fmtTime(e.end))}</div>
       <div class="v">${esc(tx(e.venue))}</div>
@@ -235,7 +246,7 @@ function render() {
   $('#travel').textContent = tx(D.travel);
   $('#contact').innerHTML = D.contact ? `${esc(tx(D.contact.name))}<br><a href="tel:${esc((D.contact.phone || '').replace(/\s/g, ''))}">${esc(D.contact.phone || '')}</a>` : '';
   renderRsvp();
-  const mvHot = document.getElementById('mv-hot'); if (mvHot) mvHot.textContent = l.arHot;
+  const mvHot = document.getElementById('mv-hot'); if (mvHot) mvHot.textContent = arHot();
   const arGo = document.getElementById('ar-go'); if (arGo) arGo.textContent = l.seeAr;
 }
 
@@ -347,7 +358,7 @@ async function loadAr() {
     'interaction-prompt': 'none', 'xr-environment': ''
   }).forEach(([k, v]) => mv.setAttribute(k, v));
   mv.innerHTML = `<span slot="ar-button" hidden></span>
-    <div slot="hotspot-title" data-position="0 2.45 -0.5" data-normal="0 0 1" id="mv-hot" style="background:#4a0a17e6;color:#fff3dc;padding:6px 12px;border-radius:999px;font:600 14px var(--body);white-space:nowrap;pointer-events:none">${esc(arHot())}</div>
+    <div slot="hotspot-title" data-position="0 2.45 -0.5" data-normal="0 0 1" id="mv-hot" style="background:#fffdfaee;color:#7a4e52;padding:6px 14px;border-radius:999px;font:500 14px var(--body);border:1px solid #ead2cd;white-space:nowrap;pointer-events:none">${esc(arHot())}</div>
     <div slot="progress-bar"></div>`;
   const go = document.createElement('button');
   go.className = 'btn primary'; go.id = 'ar-go'; go.textContent = L().seeAr;
@@ -358,8 +369,15 @@ async function loadAr() {
     if (g) await startPortalVideo(mv, g);
     mv.activateAR();
   };
-  mv.addEventListener('ar-status', e => { if (e.detail.status === 'not-presenting') stopPortalAudio(); });
-  mv.addEventListener('load', () => { $('#mv-ph') && $('#mv-ph').remove(); }, { once: true });
+  mv.addEventListener('ar-status', e => { if (e.detail.status === 'not-presenting') { stopPortalAudio(); const snd = $('#mv-snd'); if (snd) snd.textContent = '🔊 ' + L().vidSound; } });
+  mv.addEventListener('load', () => { $('#mv-ph') && $('#mv-ph').remove(); });
+  // Every scene's board plays the greeting (muted) in the 3D view; the sound button plays it with audio
+  mv.addEventListener('load', () => previewVideo(mv));
+  if (greeting()) {
+    const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'btn small'; snd.id = 'mv-snd'; snd.textContent = '🔊 ' + L().vidSound;
+    snd.onclick = async () => { if (portalAudio) { stopPortalAudio(); snd.textContent = '🔊 ' + L().vidSound; return; } await startPortalVideo(mv, greeting()); snd.textContent = '🔇 ' + L().vidMute; };
+    $('#mv-box').append(snd);
+  }
   mv.addEventListener('error', () => { $('#mv-ph') && ($('#mv-ph').textContent = L().arNo); });
   mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('#ar-note').textContent = L().arNo; });
   $('#mv-box').append(mv, go);
@@ -378,6 +396,7 @@ function drawArEvents(list = events.filter(e => eventScene(e))) {
 async function switchArEvent(e) {
   const mv = $('#mv-box model-viewer'); if (!mv || !e || arEv?.id === e.id) return;
   arEv = e; drawArEvents(); stopPortalAudio();
+  const snd = $('#mv-snd'); if (snd) snd.textContent = '🔊 ' + L().vidSound;
   const hot = $('#mv-hot'); if (hot) hot.textContent = arHot();
   $('#mv-box').classList.add('busy');
   try { mv.src = await sceneUrl(e); } finally { $('#mv-box').classList.remove('busy'); }
@@ -416,7 +435,14 @@ async function playGreeting({ then, thenLabel }) {
   $('#gv-next').onclick = () => { close(); if (then) then(); else document.getElementById('ar').scrollIntoView({ behavior: 'smooth' }); };
 }
 
-// Android WebXR: the greeting plays on the arch-shaped portal in the guest's room, with sound.
+async function previewVideo(mv) {
+  const g = greeting(); if (!g) return;
+  try {
+    const m = mv.model?.materials.find(x => x.name === 'portal'); if (!m) return;
+    const t = await mv.createVideoTexture(await greetingSrc()); m.pbrMetallicRoughness.baseColorTexture.setTexture(t);
+  } catch (e) { console.warn('greeting preview', e); }
+}
+// Android WebXR: the greeting plays on the board's screen in the guest's room, with sound.
 async function startPortalVideo(mv, g) {
   try {
     const src = await greetingSrc();
@@ -448,8 +474,9 @@ function setupPano() {
     try {
       const { mountPano } = await import('./pano.js');
       const resolved = await Promise.all(scenes.map(async s => ({ ...s, url: await api.resolveAsset(s.url) })));
+      const g = greeting();
       pano = await mountPano(host, {
-        scenes: resolved, L,
+        scenes: resolved, L, video: g ? await greetingSrc() : null,
         label: h => tx(events.find(e => e.id === h.event)?.name || '').split(' · ')[0],
         sceneName: s => tx(s.name).split(' · ')[0],
         onHotspot: id => showPanoEvent(events.find(e => e.id === id))

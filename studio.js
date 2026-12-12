@@ -5,7 +5,7 @@ import { $, $$, esc, tx, toast, fmtDay, inviteUrl, copy, shell } from './ui.js';
 const L3 = [['en', 'English'], ['te', 'Telugu'], ['hi', 'Hindi']];
 const PIPE = ['production', 'review', 'approved', 'live', 'archived'];
 const TIERS = { signature: 'Signature', signature_plus: 'Signature Plus', venue: 'Venue', bespoke: 'Bespoke' };
-const COLORS = ['#f2b705', '#3f8f3a', '#c2185b', '#b3121f', '#7a1530', '#1f5fa8', '#6a3fa0'];
+const COLORS = ['#d9a94a', '#7d9b77', '#c98b9e', '#a35d63', '#8a6f9e', '#6f93a8', '#d08a5a'];
 let user, B, tab = 'details', dirty = false;
 const main = () => $('main');
 
@@ -389,7 +389,7 @@ function posterFrame(video) {
 async function showModel(url, slot = $('#mv-slot')) {
   await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer-module.min.js');
   const src = await api.resolveAsset(url);
-  slot.innerHTML = `<model-viewer src="${esc(src)}" style="width:100%;height:420px" camera-controls auto-rotate camera-orbit="0deg 80deg 7.4m" camera-target="0.2m 1.1m 0m" field-of-view="32deg" shadow-intensity="1" exposure="0.9" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"></model-viewer>`;
+  slot.innerHTML = `<model-viewer src="${esc(src)}" camera-controls auto-rotate camera-orbit="0deg 80deg 7.4m" camera-target="0.2m 1.1m 0m" field-of-view="32deg" shadow-intensity="1" exposure="0.9" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"></model-viewer>`;
 }
 
 function people() {

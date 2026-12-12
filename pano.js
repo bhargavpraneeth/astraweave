@@ -12,7 +12,8 @@ export const fracOf = d => { const n = d.clone().normalize(); let x = Math.atan2
 /**
  * @param {HTMLElement} host
  * @param {{scenes:{url:string,name:object,hotspots:{x:number,y:number,event:string}[]}[], events?:object[], label?:(e)=>string,
- *          onHotspot?:(event)=>void, edit?:boolean, onPick?:(frac)=>void, L?:()=>object}} o
+ *          onHotspot?:(event)=>void, edit?:boolean, onPick?:(frac)=>void, L?:()=>object, video?:string}} o
+ *   video: the couple's greeting, shown on a framed screen standing in every view (and in VR); tap it for sound
  */
 export async function mountPano(host, o) {
   const W = () => host.clientWidth, H = () => host.clientHeight;
@@ -28,6 +29,21 @@ export async function mountPano(host, o) {
   const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const sphere = new THREE.Mesh(geo, mat); scene.add(sphere);
   const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+
+  // The greeting video on a gold-framed screen, a little left of the starting view
+  let vid = null, screenMesh = null;
+  if (o.video && !o.edit) {
+    vid = Object.assign(document.createElement('video'), { src: o.video, crossOrigin: 'anonymous', muted: true, loop: true, playsInline: true, autoplay: true });
+    vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
+    const vt = new THREE.VideoTexture(vid); vt.colorSpace = THREE.SRGBColorSpace;
+    const g = new THREE.Group(), Hh = 3.2, Ww = Hh * 9 / 16;
+    screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(Ww, Hh), new THREE.MeshBasicMaterial({ map: vt }));
+    const frame = new THREE.Mesh(new THREE.PlaneGeometry(Ww + 0.16, Hh + 0.16), new THREE.MeshBasicMaterial({ color: 0xb8893a }));
+    frame.position.z = -0.01; g.add(frame, screenMesh);
+    g.position.copy(dirOf(0.43, 0.53).multiplyScalar(8)); g.lookAt(0, g.position.y, 0); scene.add(g);
+    vid.play().catch(() => {});
+  }
+  const toggleSound = () => { if (!vid) return; vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; } vid.play().catch(() => {}); drawUi(); };
 
   const pins = document.createElement('div'); pins.className = 'pano-pins'; host.appendChild(pins);
   const ui = document.createElement('div'); ui.className = 'pano-ui'; host.appendChild(ui);
@@ -59,12 +75,14 @@ export async function mountPano(host, o) {
     const motion = !o.edit && 'DeviceOrientationEvent' in window && matchMedia('(pointer:coarse)').matches;
     ui.innerHTML = (multi ? `<div class="pano-scenes">${o.scenes.map((s, k) => `<button type="button" class="btn small${k === cur ? ' on' : ''}" data-s="${k}">${esc(o.sceneName ? o.sceneName(s) : (s.name?.en || `View ${k + 1}`))}</button>`).join('')}</div>` : '') +
       `<div class="pano-tools">${motion ? `<button type="button" class="btn small" id="pano-gyro">${gyro ? tr('panoStill', 'Stop moving') : tr('panoMove', 'Move your phone')}</button>` : ''}` +
+      `${vid ? `<button type="button" class="btn small" id="pano-snd">${vid.muted ? tr('panoSound', 'Hear our message') : tr('panoMute', 'Mute')}</button>` : ''}` +
       `${!o.edit ? `<button type="button" class="btn small" id="pano-fs">${tr('panoFull', 'Full screen')}</button>` : ''}${vr ? `<button type="button" class="btn small" id="pano-vr">${tr('enterVr', 'Enter VR')}</button>` : ''}</div>`;
     ui.querySelectorAll('[data-s]').forEach(b => b.onclick = () => show(+b.dataset.s));
     ui.querySelector('[data-s].on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     const g = ui.querySelector('#pano-gyro'); if (g) g.onclick = toggleGyro;
     const f = ui.querySelector('#pano-fs'); if (f) f.onclick = () => { const r = host.requestFullscreen || host.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else r?.call(host)?.catch?.(() => {}); };
     const v = ui.querySelector('#pano-vr'); if (v) v.onclick = enterVr;
+    const sn = ui.querySelector('#pano-snd'); if (sn) sn.onclick = toggleSound;
   }
 
   // ---- phone motion (device orientation -> camera quaternion)
@@ -98,6 +116,11 @@ export async function mountPano(host, o) {
   });
   cvs.addEventListener('pointerup', e => {
     ptrs.delete(e.pointerId);
+    if (!o.edit && screenMesh && moved < 6 && down) {
+      const r = cvs.getBoundingClientRect(), ray = new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+      if (ray.intersectObject(screenMesh).length) toggleSound();
+    }
     if (o.edit && moved < 6 && down) {
       const r = cvs.getBoundingClientRect(), ray = new THREE.Raycaster();
       ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
@@ -150,6 +173,6 @@ export async function mountPano(host, o) {
     setScenes(sc, i = cur) { o.scenes = sc; if (sc.length) show(Math.min(i, sc.length - 1)); },
     refresh() { drawPins(); drawUi(); },
     look(x, y) { const d = dirOf(x, y); lon = THREE.MathUtils.radToDeg(Math.atan2(d.z, d.x)); lat = THREE.MathUtils.radToDeg(Math.asin(d.y)); },
-    destroy() { renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); renderer.dispose(); removeEventListener('deviceorientation', onOrient); host.innerHTML = ''; }
+    destroy() { vid?.pause(); renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); renderer.dispose(); removeEventListener('deviceorientation', onOrient); host.innerHTML = ''; }
   };
 }

@@ -5,108 +5,154 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AstraWeave — immersive wedding invitations</title>
 <meta name="description" content="Wedding invitations your family can step into: the couple appears in their living room in AR, the venue opens in 3D and VR, and every family RSVPs per ceremony in English, Telugu or Hindi.">
-<meta name="theme-color" content="#4a0a17">
+<meta name="theme-color" content="#fbf7f2">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="app.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V14a12 12 0 0 1 24 0v16' fill='none' stroke='%23d9a83c' stroke-width='4'/%3E%3Ccircle cx='16' cy='14' r='5' fill='%23f39a0b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V15a11 11 0 0 1 22 0v15' fill='none' stroke='%239aac94' stroke-width='3'/%3E%3Ccircle cx='16' cy='9' r='5' fill='%23efd3cf' stroke='%23a3797b' stroke-width='1.5'/%3E%3C/svg%3E">
 <style>
-body{background:var(--ivory)}
-.band{padding-block:clamp(44px,7vw,96px)}
-#top{background:var(--maroon);color:var(--ivory)}
-#top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:10px;flex-wrap:wrap}
-#top b{font-family:var(--disp);font-weight:400;font-size:24px}
-#top nav{display:flex;gap:4px;flex-wrap:wrap}
-#top nav a{color:var(--ivory);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px}
-#hero{background:radial-gradient(120% 90% at 70% 10%,var(--maroon2),var(--maroon) 55%,#2c050d);color:var(--ivory);overflow:hidden}
-#hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:center;padding-block:clamp(36px,7vw,88px)}
-@media(max-width:820px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
-#hero h1{color:var(--ivory);font-size:clamp(40px,6.4vw,68px);line-height:1.04}
-#hero p{font-size:clamp(17px,2vw,20px);max-width:36ch;color:#f1dcc2}
-#hero .row{margin-top:22px}
-#hero .btn:not(.mari){background:transparent;color:var(--ivory);border-color:var(--ivory)}
-.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;margin-inline:auto;border-radius:44px;background:#14060a;padding:12px;box-shadow:0 40px 80px #000a,inset 0 0 0 2px #ffffff22}
-.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:linear-gradient(#cfc2b3 0 58%,#a88d74 58%)}
-.scr::before{content:"";position:absolute;left:0;right:0;top:58%;height:2px;background:#8e735c}
-.scr .win{position:absolute;left:10%;top:10%;width:30%;height:28%;background:linear-gradient(#bfe0f5,#eaf6ff);border:6px solid #f4ede4;border-radius:4px}
-.scr .sofa{position:absolute;right:-10%;top:44%;width:50%;height:16%;background:#6d7f8f;border-radius:12px 12px 6px 6px}
-.scr .bd{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:84%;height:56%;background:url('ev-pelli-backdrop.jpg') center 30%/cover;border-top:5px solid #b8925a;box-shadow:0 18px 30px #0006}
-.scr img{position:absolute;bottom:14%;height:50%;filter:drop-shadow(0 8px 8px #0007)}
-.scr img.p1{left:12%}.scr img.p2{right:14%}
-/* removed */.scr .arch-x{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:66%;height:60%;border:7px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:inset 0 0 0 5px var(--mari)}
-.scr .rang{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:86%;height:13%;border-radius:50%;background:radial-gradient(circle,var(--mari) 0 18%,#faf0dc 19% 34%,var(--maroon) 35% 46%,#faf0dc 47% 62%,var(--red,#b8171f) 63% 74%,#faf0dc 75%)}
-.scr .ui{position:absolute;left:8%;right:8%;bottom:4%;background:#2c050de6;color:#fff3dc;border-radius:999px;text-align:center;font-size:13px;padding:8px;font-weight:600}
-.scr .reticle{position:absolute;left:50%;bottom:16%;width:30%;height:5%;transform:translateX(-50%);border:2px dashed #fff;border-radius:50%;opacity:.8}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
-.feat .card h3{margin-bottom:6px}
-.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px;counter-reset:s}
-.steps3 div{border-left:4px solid var(--mari);padding:4px 0 4px 16px}
-.steps3 b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;color:var(--maroon)}
-#demos{background:var(--maroon);color:var(--ivory)}
-#demos h2{color:var(--ivory)}
-#demos .card{background:#ffffff10;color:var(--ivory);box-shadow:none}
-#demos .card h3{color:#ffd58a}
-#demos .btn{background:transparent;color:var(--ivory);border-color:#ffffff88}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:20px}
-.tier .price{font-family:var(--disp);font-size:40px;color:var(--maroon);line-height:1;margin:8px 0}
-.tier ul{padding-left:18px;margin:10px 0 0}
-.tier.hot{outline:3px solid var(--mari)}
-#brief form{display:grid;gap:12px;max-width:760px}
-footer{background:#1d0409;color:#d9bfa6;font-size:14px;padding-block:24px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-footer a{color:#f3dcc0}
+.band{padding-block:clamp(56px,8vw,112px);position:relative}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d);margin:0 0 14px}
+.h2{font-size:clamp(34px,5vw,54px);max-width:18ch}
+.center{text-align:center;margin-inline:auto}
+.lede{font-size:clamp(17px,1.8vw,19px);color:var(--mute);max-width:58ch}
+.spray{display:block;width:min(220px,60vw);height:60px;margin:0 auto 10px;color:var(--rose)}
+#top{position:sticky;top:0;z-index:30;background:#fbf7f2e8;backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:27px;color:var(--maroon);text-decoration:none}
+.logo svg{width:26px;height:26px;color:var(--sage)}
+#top nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+#top nav a{color:var(--maroon);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}
+#top nav a:hover{background:var(--blush)}
+#top nav a.btn.primary{color:#fffaf6;margin-left:6px}#top nav a.btn.primary:hover{background:#6a4246}
+@media(max-width:620px){#top nav a:not(.btn){display:none}}
+#hero{overflow:hidden}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,88px)}
+@media(max-width:860px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .copy{text-align:center}#hero .copy .row{justify-content:center}#hero h1,#hero .lede{margin-inline:auto}}
+#hero h1{font-size:clamp(46px,7vw,86px);line-height:.98;max-width:12ch;font-weight:500}
+#hero h1 em{font-style:italic;color:var(--rose)}
+#hero .lede{margin:22px 0 28px}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute);align-items:center}
+@media(max-width:860px){.langs{justify-content:center}}
+.langs span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.stage{position:relative;width:min(440px,92vw);margin-inline:auto;aspect-ratio:300/420}
+.stage .blob{position:absolute;border-radius:50%}
+.stage .b1{width:78%;aspect-ratio:1;background:var(--blush);left:-6%;top:14%}
+.stage .b2{width:52%;aspect-ratio:1;background:var(--sage-l);right:-8%;bottom:2%}
+.stage>svg.arch{position:absolute;inset:0;width:100%;height:100%;color:var(--sage);z-index:2}
+.phone{position:absolute;left:22%;right:22%;top:21%;bottom:3%;border-radius:30px;background:#2f2724;padding:8px;box-shadow:0 30px 60px -20px #3f322d88;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:23px;overflow:hidden;background:linear-gradient(#efe6dc 0 58%,#d9c8b6 58%)}
+.scr .win{position:absolute;left:10%;top:9%;width:30%;height:26%;background:#dfeef5;border:5px solid #fff;border-radius:3px}
+.scr .bd{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:86%;height:52%;background:url('ev-pelli-backdrop.jpg') center 30%/cover;border-top:4px solid var(--gold);box-shadow:0 14px 24px #3f322d55}
+.scr img{position:absolute;bottom:13%;height:52%;filter:drop-shadow(0 8px 6px #3f322d66)}
+.scr img.p1{left:13%}.scr img.p2{right:11%}
+.scr .ui{position:absolute;left:8%;right:8%;bottom:4%;background:#fffdfae8;color:var(--maroon);border-radius:999px;text-align:center;font-size:11px;padding:6px;font-weight:500}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:40px}
+.feat .card{text-align:center;padding:28px 22px}
+.feat svg{width:58px;height:58px;color:var(--rose);margin-bottom:10px}
+.feat h3{margin-bottom:8px}
+#ceremonies{background:var(--paper);border-block:1px solid var(--line)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4px 8px;scrollbar-width:thin}
+.cer{flex:none;width:min(210px,62vw);scroll-snap-align:start;text-align:center;text-decoration:none;color:inherit}
+.cer .ph{aspect-ratio:3/4.4;border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid var(--gold);padding:6px;background:var(--ivory)}
+.cer img{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px 999px 13px 13px;display:block;transition:transform .5s}
+.cer:hover img{transform:scale(1.04)}
+.cer svg{width:34px;height:34px;color:var(--rose);margin:12px auto 2px;display:block}
+.cer b{font-family:var(--disp);font-weight:600;font-size:23px;color:var(--maroon);display:block;line-height:1.1}
+.cer small{color:var(--mute)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:40px}
+.steps3 div{position:relative;padding:8px 0 0 64px}
+.steps3 .n{position:absolute;left:0;top:0;width:50px;height:50px;border-radius:50%;background:var(--blush);color:var(--maroon);display:grid;place-items:center;font-family:var(--disp);font-size:26px;font-weight:600}
+.steps3 b{display:block;font-family:var(--disp);font-weight:600;font-size:24px;color:var(--maroon);margin-bottom:4px}
+#demos{background:var(--sage-l)}
+#demos .card{text-align:left;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+#demos .card img{width:96px;height:132px;object-fit:cover;object-position:center 18%;border-radius:999px 999px 10px 10px;border:1px solid var(--gold)}
+#demos .card p{margin:6px 0 12px;color:var(--mute);font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px;align-items:start}
+.tier{text-align:center;padding:30px 24px}
+.tier .price{font-family:var(--disp);font-size:50px;color:var(--maroon);line-height:1;margin:10px 0 4px;font-weight:500}
+.tier ul{list-style:none;padding:0;margin:18px 0 0;text-align:left;display:grid;gap:8px}
+.tier li{padding-left:26px;position:relative}
+.tier li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50% 0;background:var(--sage);transform:rotate(-45deg)}
+.tier.hot{border:1.5px solid var(--sage-d);position:relative}
+.tier.hot::after{content:"Most loved";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--sage-d);color:#fff;font-size:12px;border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+#brief{background:var(--blush);overflow:hidden}
+#brief .corner{position:absolute;width:clamp(110px,16vw,190px);height:auto;aspect-ratio:1;color:var(--rose);opacity:.9}
+#brief .c1{left:-10px;top:-10px}#brief .c2{right:-10px;bottom:-10px;transform:rotate(180deg)}
+#brief form{display:grid;gap:14px;max-width:780px;margin:34px auto 0;background:var(--paper);border-radius:26px;padding:clamp(20px,4vw,36px);border:1px solid var(--line);box-shadow:var(--shadow);position:relative}
+footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
-<header id="top"><div class="wrap"><b>AstraWeave</b><nav><a href="#demos">Demos</a><a href="#packages">Packages</a><a href="#brief">Get started</a><a href="dashboard.html">Sign in</a></nav></div></header>
+<header id="top"><div class="wrap"><a class="logo" href="#"><svg aria-hidden="true"><use href="art.svg#bloom"/></svg>AstraWeave</a><nav><a href="#ceremonies">Ceremonies</a><a href="#demos">Demos</a><a href="#packages">Packages</a><a href="dashboard.html">Sign in</a><a class="btn small primary" href="#brief">Plan yours</a></nav></div></header>
 
 <section id="hero"><div class="wrap">
-<div>
-<h1>Your wedding invitation, standing in their living room.</h1>
-<p>Families open your WhatsApp invite, point their phone at the floor, and you appear life-size in front of a temple mandapam to invite them in person. Then they look around the real venue in 360° and RSVP for each ceremony.</p>
-<div class="row"><a class="btn mari" href="invite.html?i=mona-praneeth">Open a live demo</a><a class="btn" href="#brief">Plan ours</a></div>
+<div class="copy">
+<p class="eyebrow">Immersive wedding invitations</p>
+<h1>Your invitation, standing in their <em>living room</em></h1>
+<p class="lede">Families open your WhatsApp invite, point their phone at the floor, and the two of you appear life-size to invite them in person, in the décor of each ceremony. Then they look around every venue in 360° and RSVP.</p>
+<div class="row"><a class="btn primary" href="invite.html?i=mona-praneeth&h=sharma-7f3k">Open the live demo</a><a class="btn" href="#brief">Plan yours</a></div>
+<div class="langs">In <span>English</span><span>తెలుగు</span><span>हिन्दी</span></div>
 </div>
-<div class="phone" aria-label="Phone showing the couple standing life-size in front of a temple mandapam, placed in a living room"><div class="scr"><div class="win"></div><div class="sofa"></div><div class="bd"></div><img class="p1" src="ev-pelli-mona.webp" alt=""><img class="p2" src="ev-pelli-praneeth.webp" alt=""><div class="ui">Tap the floor to place us</div></div></div>
+<div class="stage" role="img" aria-label="A phone showing Mona and Praneeth standing life-size in a living room, framed by a floral arch">
+<span class="blob b1"></span><span class="blob b2"></span>
+<div class="phone"><div class="scr"><div class="win"></div><div class="bd"></div><img class="p1" src="ev-pelli-mona.webp" alt=""><img class="p2" src="ev-pelli-praneeth.webp" alt=""><div class="ui">Tap the floor to place us</div></div></div>
+<svg class="arch" viewBox="0 0 300 420" aria-hidden="true"><use href="art.svg#arch"/></svg>
+</div>
+</div></section>
+
+<section id="ceremonies" class="band"><div class="wrap">
+<svg class="spray" aria-hidden="true"><use href="art.svg#spray"/></svg>
+<p class="eyebrow center" style="text-align:center">Seven ceremonies, seven scenes</p>
+<h2 class="h2 center" style="text-align:center">Every ceremony gets its own décor, outfits and 360° venue</h2>
+<div class="rail" id="rail"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2 style="font-size:clamp(30px,4.4vw,44px)">One link per family. Everything inside it.</h2>
+<p class="eyebrow">What families get</p>
+<h2 class="h2">One link per family. Everything inside it.</h2>
 <div class="feat">
-<div class="card"><h3>We come to your home</h3><p class="muted" style="margin:0">AR on Android and iPhone. No app to install: the family taps a link and the couple appears on their floor.</p></div>
-<div class="card"><h3>Look around the venue</h3><p class="muted" style="margin:0">Real 360° photos of each venue, with a pin for every ceremony. Move your phone to look around, or step in with a VR headset.</p></div>
-<div class="card"><h3>RSVP per ceremony</h3><p class="muted" style="margin:0">Pellikoduku, Pellikuthuru, Mehendi & Sangeet, Pelli, Vindhu, Reception, Vratam: each family answers for the events they’re invited to, within their headcount.</p></div>
-<div class="card"><h3>English, Telugu, Hindi</h3><p class="muted" style="margin:0">Each family gets the invite in their language, and the WhatsApp message to match.</p></div>
+<div class="card"><svg aria-hidden="true"><use href="art.svg#i-ar"/></svg><h3>We come to your home</h3><p class="muted" style="margin:0">AR on Android and iPhone, with no app to install. Your greeting video plays right there in their room.</p></div>
+<div class="card"><svg aria-hidden="true"><use href="art.svg#i-360"/></svg><h3>Every venue in 360°</h3><p class="muted" style="margin:0">Look around each ceremony’s venue on the phone, or step in with a VR headset.</p></div>
+<div class="card"><svg aria-hidden="true"><use href="art.svg#i-rsvp"/></svg><h3>RSVP per ceremony</h3><p class="muted" style="margin:0">Each family answers only for the ceremonies they’re invited to, within their headcount.</p></div>
+<div class="card"><svg aria-hidden="true"><use href="art.svg#i-lang"/></svg><h3>Their language</h3><p class="muted" style="margin:0">English, Telugu or Hindi, and a WhatsApp message to match.</p></div>
 </div>
 <div class="steps3">
-<div><b>Tell us about the wedding</b>Names, ceremonies, venue and a photo of the two of you.</div>
-<div><b>We build it in 3 days</b>Your scene, your events, your languages. You review a private preview.</div>
-<div><b>Send from your own phone</b>Add families in your dashboard and tap WhatsApp. Replies come back to you live.</div>
+<div><span class="n">1</span><b>Tell us about the wedding</b>Names, ceremonies, venues and a head-to-toe photo of you both.</div>
+<div><span class="n">2</span><b>We build it in 3 days</b>Your scenes, your ceremonies, your languages. You review a private preview.</div>
+<div><span class="n">3</span><b>Send from your own phone</b>Add families in your dashboard and tap WhatsApp. Replies arrive live.</div>
 </div>
 </div></section>
 
 <section id="demos" class="band"><div class="wrap">
-<h2 style="font-size:clamp(30px,4.4vw,44px)">See it the way three different families would</h2>
-<p style="color:#e8cdb3;max-width:60ch">A sample invitation for Mona & Praneeth. Each link is a different household with different ceremonies and a different language. Open one on your phone to try the AR.</p>
+<p class="eyebrow">Try it</p>
+<h2 class="h2">See it the way three families would</h2>
+<p class="lede">A sample invitation for Mona &amp; Praneeth. Each link is a different household with different ceremonies. Open one on your phone to try the AR.</p>
 <div class="feat">
-<div class="card"><h3>Sharma family</h3><p>Close family, invited to all seven: Pellikoduku, Pellikuthuru, Mehendi &amp; Sangeet, Pelli, Vindhu, the Reception and the Vratam. Opens in English.</p><a class="btn" href="invite.html?i=mona-praneeth&h=sharma-7f3k">Open invite</a></div>
-<div class="card"><h3>Rao garu & family</h3><p>Groom’s side: Pellikoduku, Mehendi &amp; Sangeet, Pelli, Vindhu, Reception and the Vratam at home. Opens in English, with Telugu one tap away.</p><a class="btn" href="invite.html?i=mona-praneeth&h=rao-q8m2">Open invite</a></div>
-<div class="card"><h3>Verma ji</h3><p>Reception only. Opens in English, with Hindi one tap away.</p><a class="btn" href="invite.html?i=mona-praneeth&h=verma-2x9p">Open invite</a></div>
+<div class="card"><img src="ev-pellikuthuru-couple.jpg" alt="" loading="lazy"><div><h3>Sharma family</h3><p>Close family, invited to all seven ceremonies. Opens in English.</p><a class="btn small" href="invite.html?i=mona-praneeth&h=sharma-7f3k">Open invite</a></div></div>
+<div class="card"><img src="ev-pellikoduku-couple.jpg" alt="" loading="lazy"><div><h3>Rao garu &amp; family</h3><p>Groom’s side, six ceremonies. Telugu is one tap away.</p><a class="btn small" href="invite.html?i=mona-praneeth&h=rao-q8m2">Open invite</a></div></div>
+<div class="card"><img src="ev-reception-couple.jpg" alt="" loading="lazy"><div><h3>Verma ji</h3><p>The Reception only. Hindi is one tap away.</p><a class="btn small" href="invite.html?i=mona-praneeth&h=verma-2x9p">Open invite</a></div></div>
 </div>
 </div></section>
 
 <section id="packages" class="band"><div class="wrap">
-<h2 style="font-size:clamp(30px,4.4vw,44px)">Packages</h2>
-<p class="muted">Every package includes per-family links, RSVP per ceremony, a host dashboard for both families and three languages.</p>
+<p class="eyebrow center" style="text-align:center">Packages</p>
+<h2 class="h2 center" style="text-align:center">Simple, all-inclusive</h2>
+<p class="lede center" style="text-align:center">Every package includes per-family links, RSVP per ceremony, a host dashboard for both families and three languages.</p>
 <div class="tiers">
-<div class="card tier"><h3>Signature</h3><div class="price">₹4,999</div><span class="muted">Ready in 3 working days</span><ul><li>Your couple life-size in AR, in front of a temple mandapam</li><li>360° venue view with a pin per ceremony</li><li>Two revision rounds</li></ul></div>
-<div class="card tier hot"><h3>Signature Plus</h3><div class="price">₹8,999</div><span class="muted">Ready in 4 working days</span><ul><li>Everything in Signature</li><li>RSVP confirmations and reminders on WhatsApp</li><li>Post-wedding photo gallery for 12 months</li></ul></div>
-<div class="card tier"><h3>Venue</h3><div class="price">₹14,999+</div><span class="muted">5–7 working days</span><ul><li>Everything in Signature Plus</li><li>A real 360° tour of your venue</li><li>Up to 6 scenes</li></ul></div>
+<div class="card tier"><h3>Signature</h3><div class="price">₹4,999</div><span class="muted">Ready in 3 working days</span><ul><li>You both life-size in AR, with your greeting video</li><li>360° view with a pin per ceremony</li><li>Two revision rounds</li></ul></div>
+<div class="card tier hot"><h3>Signature Plus</h3><div class="price">₹8,999</div><span class="muted">Ready in 4 working days</span><ul><li>Everything in Signature</li><li>A scene for every ceremony</li><li>RSVP reminders on WhatsApp</li><li>Photo gallery for 12 months</li></ul></div>
+<div class="card tier"><h3>Venue</h3><div class="price">₹14,999+</div><span class="muted">5 to 7 working days</span><ul><li>Everything in Signature Plus</li><li>A real 360° shoot of your venues</li><li>Up to 6 venues</li></ul></div>
 </div>
-<p class="muted" style="font-size:14px">Launch prices, subject to change. GST extra.</p>
+<p class="muted center" style="text-align:center;font-size:14px;margin-top:22px">Launch prices, subject to change. GST extra.</p>
 </div></section>
 
-<section id="brief" class="band" style="background:#f2e2c4"><div class="wrap">
-<h2 style="font-size:clamp(30px,4.4vw,44px)">Tell us about your wedding</h2>
-<p class="muted">We’ll reply within a day with a preview plan and payment link.</p>
+<section id="brief" class="band">
+<svg class="corner c1" viewBox="0 0 120 120" aria-hidden="true"><use href="art.svg#corner"/></svg><svg class="corner c2" viewBox="0 0 120 120" aria-hidden="true"><use href="art.svg#corner"/></svg>
+<div class="wrap">
+<p class="eyebrow center" style="text-align:center">Get started</p>
+<h2 class="h2 center" style="text-align:center">Tell us about your wedding</h2>
+<p class="lede center" style="text-align:center">We’ll reply within a day with a preview plan and a payment link.</p>
 <form id="b-form" novalidate>
 <div class="grid2">
 <label class="f"><span>Your names</span><input id="b-names" required placeholder="Mona & Praneeth" maxlength="200"></label>
@@ -117,21 +163,25 @@ footer a{color:#f3dcc0}
 <label class="f"><span>Package</span><select id="b-tier"><option value="signature">Signature</option><option value="signature_plus" selected>Signature Plus</option><option value="venue">Venue</option></select></label>
 </div>
 <label class="f"><span>Ceremonies</span><input id="b-events" placeholder="Pellikoduku, Pellikuthuru, Mehendi & Sangeet, Pelli, Reception, Vratam"></label>
-<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:6px">Languages for your guests</legend><div class="checks">
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500;margin-bottom:6px">Languages for your guests</legend><div class="checks">
 <label><input type="checkbox" value="en" checked>English</label><label><input type="checkbox" value="te">Telugu</label><label><input type="checkbox" value="hi">Hindi</label></div></fieldset>
-<label class="f"><span>Anything else</span><textarea id="b-notes" maxlength="4000" placeholder="Theme, colours, the venue, how many families…"></textarea></label>
-<p id="b-msg" role="alert" style="margin:0;font-weight:600"></p>
+<label class="f"><span>Anything else</span><textarea id="b-notes" maxlength="4000" placeholder="Theme, colours, the venues, how many families"></textarea></label>
+<p id="b-msg" role="alert" style="margin:0;font-weight:500;color:var(--bad)"></p>
 <button class="btn primary" style="justify-self:start;min-width:220px">Send</button>
 </form>
 </div></section>
 
-<footer><div class="wrap"><span>AstraWeave · Hyderabad</span><span><a href="dashboard.html">Host dashboard</a> · <a href="studio.html">Studio</a></span></div></footer>
+<footer><div class="wrap"><a class="logo" href="#" style="font-size:22px"><svg aria-hidden="true"><use href="art.svg#bloom"/></svg>AstraWeave</a><span>Hyderabad · <a href="dashboard.html">Host dashboard</a> · <a href="studio.html">Studio</a></span></div></footer>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script type="module">
 import { api } from './api.js';
 const $ = s => document.querySelector(s);
+const CER = [['pellikoduku', 'Pellikoduku', 'Haldi and nalugu at the groom’s home', 'i-haldi'], ['pellikuthuru', 'Pellikuthuru', 'Haldi and nalugu at the bride’s home', 'i-haldi'],
+  ['mehendi', 'Mehendi & Sangeet', 'Fairy lights and the dance floor', 'i-mehendi'], ['pelli', 'Pelli', 'Muhurtham at the temple', 'i-pelli'],
+  ['vindhu', 'Vindhu Bhojanam', 'The wedding feast on banana leaf', 'i-vindhu'], ['reception', 'Reception', 'Outdoors, after sunset', 'i-reception'], ['vratham', 'Satyanarayana Vratam', 'Pooja at home', 'i-vratham']];
+$('#rail').innerHTML = CER.map(([k, n, d, i]) => `<a class="cer" href="invite.html?i=mona-praneeth&h=sharma-7f3k#ar"><div class="ph"><img src="ev-${k}-couple.jpg" alt="${n}" loading="lazy"></div><svg aria-hidden="true"><use href="art.svg#${i}"/></svg><b>${n}</b><small>${d}</small></a>`).join('');
 $('#b-form').onsubmit = async e => {
   e.preventDefault();
   const b = { names: $('#b-names').value.trim(), email: $('#b-email').value.trim(), phone: $('#b-phone').value.trim(), wedding_date: $('#b-date').value || null,
@@ -140,7 +190,7 @@ $('#b-form').onsubmit = async e => {
   if (b.names.length < 2) { $('#b-msg').textContent = 'Please add your names.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) { $('#b-msg').textContent = 'Please add a valid email.'; return; }
   const btn = e.target.querySelector('button'); btn.disabled = true;
-  try { await api.submitBrief(b); $('#b-form').innerHTML = '<div class="card"><h3>Thank you!</h3><p style="margin:0">We’ve got your details and will be in touch within a day.</p></div>'; }
+  try { await api.submitBrief(b); $('#b-form').innerHTML = '<div style="text-align:center"><h3>Thank you!</h3><p style="margin:0">We’ve got your details and will be in touch within a day.</p></div>'; }
   catch (err) { $('#b-msg').textContent = 'Couldn’t send: ' + err.message; btn.disabled = false; }
 };
 </script>
